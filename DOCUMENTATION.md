@@ -1,0 +1,71 @@
+# Desain dan kontrak data
+
+## Akses
+
+Sesi Laravel memakai ID numerik. Login memakai username. Registrasi publik tidak memberikan hak akses kebun. Pengguna harus memverifikasi email dan memperoleh izin untuk setiap perangkat. Admin terverifikasi dapat mengakses semua perangkat. Panel /admin mencatat pembuatan perangkat dan perubahan akses secara transaksional dalam access_events. Admin awal dibuat melalui Artisan. Pencabutan berlaku pada permintaan berikutnya. Data yang sudah diunduh tidak dapat ditarik kembali.
+
+## Pembacaan
+
+Peramban menggunakan cookie sesi same-origin. Selain aliran notifikasi, API mengembalikan JSON, 401 untuk tamu, 403 untuk akun belum terverifikasi atau perangkat tanpa izin, 422 untuk parameter salah. Parameter device_id berupa ID numerik database, berbeda dengan kode eksternal MQTT.
+
+| Jalur GET | Isi |
+| --- | --- |
+| /api/sensors | Halaman histori berisi data, current_page, last_page dan total |
+| /api/sensors/latest | Maksimal sepuluh bacaan terbaru, status koneksi dan stale |
+| /api/sensors/events | Satu notifikasi SSE untuk memuat ulang data atau respons kosong |
+| /api/mqtt/status | Status worker dan kesegaran data perangkat |
+| /relay-status | Respons bacaan terbaru termasuk boolean relay |
+| /export-histori/100 | XLSX, jumlah 1–2.000, default 100 |
+| /export-histori/all | CSV seluruh hasil filter melalui satu pembacaan MySQL tanpa buffer PDO |
+
+Endpoint status MQTT, latest dan relay-status menggunakan aturan yang sama untuk lima field di tingkat atas respons.
+
+| Field | Makna |
+|---|---|
+| status | connected bila heartbeat worker masih berlaku, disconnected bila tidak. Berlaku untuk seluruh worker. |
+| received_at | Waktu terima server dalam UTC ISO 8601 hingga mikrodetik, atau null bila hasil kosong. |
+| age_seconds | Detik penuh sejak penerimaan, minimal nol jika jam mundur, atau null bila hasil kosong. |
+| stale | true bila hasil kosong atau waktu terima sudah lewat 20 detik. Tepat 20 detik masih segar. |
+| measurement_status | Waktu ukur menurut jam server. `unknown` bila tidak ada, `delayed` bila lebih dari 20 detik lalu, `future` bila lebih dari 20 detik di depan, dan `fresh` untuk rentang lainnya. |
+
+Umur mengikuti bacaan terbaru untuk perangkat dan filter aktif. Gunakan tanpa filter tanggal untuk kondisi terkini. Stale dihitung sebelum pembulatan sehingga age_seconds 20 dapat disertai stale true. Pengukuran lama yang baru tiba bisa tampak segar menurut waktu terima. Periksa measured_at pada data latest untuk waktu ukur bila tersedia. Heartbeat tidak menjamin semua perangkat tersambung, database sehat atau relay fisik sesuai laporan.
+
+Gunakan page mulai dari 1 dan per_page 1–100, default 30. Filter date berbentuk YYYY-MM-DD. Tambahkan pasangan start_time dan end_time berbentuk HH:mm pada hari yang sama. Menit akhir termasuk. Contoh `/api/sensors?device_id=2&date=2026-01-02&start_time=00:00&end_time=00:30&per_page=10`. Penyimpanan UTC, tampilan WIB. Filter dan pengurutan menggunakan waktu terima, kemudian ID. XLSX dan CSV menerapkan filter yang sama untuk seluruh hasil hingga batas format. Tidak ada endpoint tulis sensor dari browser.
+
+Halaman histori setelah halaman pertama memilih ID terurut dari indeks perangkat, waktu dan ID sebelum mengambil kolom bacaan. Total tetap dihitung untuk navigasi bernomor. Setiap permintaan halaman membaca data saat itu, sehingga sisipan baru dapat menggeser batas halaman berikutnya.
+
+CSV membaca hasil satu SELECT konsisten pada InnoDB. Sisipan yang terjadi setelah pembacaan dimulai tidak ikut dalam unduhan tersebut. Jangan menjalankan query tambahan pada koneksi yang sama selama cursor aktif. Opsi buffer PDO dipulihkan sesudah streaming. Klien lambat dapat memperpanjang pemakaian koneksi. Unduh ulang jika koneksi terputus. Hak diperiksa saat permintaan dimulai. Pencabutan hak tidak menarik kembali data yang sudah diterima.
+
+## Pembaruan dasbor dan status siram
+
+Setelah data tersimpan, worker mengganti penanda perangkat di cache. Dasbor dan status siram menerima `X-Monitor-Version` dari `latest`, lalu mengirim versi dan `X-Monitor-Context` ke `events`. Saat versi atau status heartbeat berubah, server mengirim satu pesan `data: refresh` dan menutup koneksi. Peramban membaca ulang `latest` dengan pemeriksaan sesi dan izin perangkat. Pesan ini tidak berisi nilai sensor dan tidak mengendalikan relay. Histori tetap mengikuti filter pengguna.
+
+Setiap aliran menahan satu proses PHP hingga sekitar 4,5 detik. Gunakan cache bersama yang mendukung lock antarproses untuk web dan worker MQTT. Sesuaikan `MONITOR_LIVE_SLOTS` (default 3) di bawah kapasitas proses PHP agar permintaan biasa tetap terlayani. Nilai 0 mematikan aliran. Server bawaan PHP menyisakan minimal dua pekerja dan otomatis memakai polling pada satu proses. Saat slot penuh (204), notifikasi terputus, atau proxy tidak mendukung aliran, tab aktif tetap memeriksa data tiap lima detik selama API normal. Uji kapasitas dan buffering proxy di staging sebelum rilis.
+
+## MQTT
+
+Jalankan satu `php artisan mqtt:subscribe` per prefix. Gunakan hostname yang sesuai sertifikat dan port TLS broker, biasanya 8883. Isi MQTT_HOST, MQTT_PORT, MQTT_USERNAME, MQTT_PASSWORD, MQTT_PREFIX, MQTT_TLS=true dan bila perlu MQTT_CA_FILE. Gunakan prefix unik tiap instalasi. Batasi ACL broker untuk akun server agar hanya dapat membaca `intercropping/+/telemetry`. Akun ESP32 hanya boleh memublikasikan ke topik perangkat sendiri, misalnya `intercropping/plot-a/telemetry`. Ubah prefix sesuai instalasi. Jangan beri perangkat izin baca topik lain. Tolak akses anonim di produksi.
+
+Daftarkan kode plot-a di panel admin terlebih dulu. Pesan v2 maksimal 2.048 byte, tidak retained. Pada broker Mosquitto khusus telemetri, gunakan `retain_available false` agar publikasi retained ditolak sebelum distribusi. Pengaturan ini berlaku untuk seluruh broker. Perlindungan di worker hanya dapat mengenali pesan yang diterima dengan penanda retained. Contoh data sintetis berikut menunjukkan bentuk payload.
+
+~~~json
+{"schema_version":2,"device_id":"plot-a","message_id":"boot42-1","measured_at":"2026-12-29T08:00:00Z","temperature":25.5,"humidity":74,"soil_moisture":62,"ph":6.4,"light_intensity":1010,"gas_level":440,"tvoc":3,"relay":false}
+~~~
+
+- Kode mengikuti pola huruf kecil ASCII, angka atau tanda hubung dengan panjang 1–48 dan dimulai huruf atau angka. Awalan legacy- dicadangkan. message_id stabil untuk percobaan kirim ulang, unik per perangkat, maksimal 80 karakter alfanumerik, tanda hubung atau garis bawah.
+- measured_at dalam UTC hingga detik, boleh null jika tidak diketahui. received_at diisi server. Data identik dengan ID berbeda tetap disimpan. ID sama dari perangkat yang sama hanya menghasilkan satu rekaman.
+- Firmware lama menggunakan tujuh angka yang sama dan relay ON/OFF. Isi MQTT_LEGACY_TOPIC dan MQTT_LEGACY_DEVICE hanya untuk satu topik lama tepercaya dan kode yang terdaftar. Pisahkan dari topik v2. Tanpa ID pesan, jaminan deduplikasi tidak tersedia. Data lama tanpa perangkat masuk ke legacy-archive tanpa pemberian akses otomatis.
+- Heartbeat diperbarui sekitar dua detik, kedaluwarsa delapan detik. Data lebih tua dari 20 detik atau kosong ditandai stale. Worker mencoba tersambung kembali dengan jeda 1–30 detik. Gunakan cache bersama jika web dan worker berlainan host, misalnya CACHE_DRIVER=redis dengan jaringan privat dan kredensial terpisah. Beri prefix cache unik. Hak perangkat dan bacaan terbaru dibaca langsung dari MySQL.
+- Worker memerlukan PDO SQLite dan satu direktori storage/app privat yang persisten per lingkungan. Jalankan satu worker per prefix. Pertahankan volume saat restart dan pergantian rilis. Berkas mqtt-{prefix}.sqlite dan jurnalnya harus berada di luar public. Batasi akses ke akun layanan. Jangan gunakan volume yang sama lintas broker.
+- Pesan v2 yang sudah masuk antrean lokal diproses sesuai urutan hingga 20 sekaligus. Setelah gangguan MySQL, worker mencoba lagi setelah 3 detik. Waktu terima asli dipertahankan. Validasi tetap berlaku saat pemrosesan. Pesan ditolak dibuang dan dicatat tanpa isi. Ulangan setelah commit MySQL menggunakan kunci unik perangkat dan ID pesan.
+- Pantau ukuran antrean, ruang disk, log kegagalan penyimpanan dan umur data. Batas SQLite 16.384 halaman (sekitar 64 MiB bila ukuran halaman 4 KiB). Jika penuh, hentikan penerimaan sesuai prosedur, pulihkan kapasitas dan rekonsiliasi ID. Jangan hapus antrean untuk mengatasi gangguan. Pengiriman dari ESP32 tetap best effort. Pesan sebelum masuk antrean, kegagalan media dan pesan lama tanpa ID tidak memiliki jaminan pemulihan.
+
+## Firmware
+
+Kode perangkat dan prefix diperiksa saat kompilasi. Gunakan kode 1–48 karakter huruf kecil ASCII, angka atau tanda hubung, diawali huruf atau angka, tanpa awalan legacy-. Prefix 1–32 karakter juga boleh memakai garis bawah. Samakan prefix, kode terdaftar, ACL topik, broker TLS port 8883, dan CA dengan konfigurasi web. Waktu ukur UTC dicatat sebelum pembacaan. Sensor tetap dikendalikan lokal selama sinkronisasi waktu, dengan publikasi menunggu jam valid.
+
+Saat panggilan pembacaan dan pengiriman tidak selesai dalam 15 detik atau timer gagal, tugas timer meminta LOW dan mengunci pengambilan sampel sampai ESP32 dimulai ulang. Periksa driver dan koneksi sebelum restart. Ini batas siklus perangkat lunak. Waktu pompa menyala selama siklus sehat tidak dibatasi. Pengaman bergantung pada penjadwal dan polaritas pin. Kegagalan sensor yang dikembalikan secara normal tetap mengikuti kebijakan per sensor.
+
+**Batas kendali saat ini.** Firmware meminta LOW saat BH1750 mengembalikan cahaya negatif, di atas 200.000 lx atau tidak hingga, atau saat CCS811 tidak siap atau gagal. Setelah pembacaan kembali valid, logika histeresis aktif lagi. Kegagalan sensor menghentikan penerbitan sampel itu. Website dapat tetap menampilkan status sebelumnya sampai data baru datang. Tetapkan keadaan aman, durasi maksimum dan interlock bersama pemilik perangkat sebelum uji fisik. Simulasi perangkat lunak tidak membuktikan kondisi listrik atau aliran air.
+
+Gunakan direktori sketch bernama intercropping dan tempatkan intercropping.ino di dalamnya. Salin secrets.example.h menjadi secrets.h hanya di mesin pengembangan. Isi Wi-Fi, hostname, akun MQTT perangkat, prefix, kode dan PEM CA. Sensor BH1750, Adafruit AHTX0, CCS811 dan PubSubClient memerlukan pustaka Arduino yang sesuai. Sinkronisasi NTP dibutuhkan untuk TLS. Board kompilasi QA adalah esp32:esp32:esp32. Pastikan pin dan kalibrasi cocok dengan papan nyata sebelum flashing. Relay aktif HIGH pada pin 26, menyala di atas 1050 lx dan mati di bawah 950 lx. Tidak ada perintah menulis relay dari web.
