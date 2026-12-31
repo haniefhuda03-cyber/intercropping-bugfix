@@ -1,4 +1,4 @@
-export function setupTrends({ fields, heading, timestamp, value }) {
+export function setupTrends(signal, { fields, heading, timestamp, value }) {
     const mode = document.querySelector('#chart-mode');
     const metric = document.querySelector('#metric');
     const choices = document.querySelector('#compare-fields');
@@ -78,7 +78,12 @@ export function setupTrends({ fields, heading, timestamp, value }) {
     }
 
     metric.onchange = mode.onchange = choices.onchange = draw;
-    new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme','data-contrast','data-size'] });
+    const observer = new MutationObserver(draw);
+    observer.observe(document.documentElement, { attributeFilter: ['data-theme','data-contrast','data-size'] });
+    signal.addEventListener('abort', () => {
+        observer.disconnect();
+        trim(0);
+    }, {once:true});
     return {
         async update(rows) {
             const previous = recent;
@@ -86,6 +91,7 @@ export function setupTrends({ fields, heading, timestamp, value }) {
             if (!recent.length) return trim(0);
             if (!Chart) {
                 Chart = (await import('chart.js/auto')).default;
+                if (signal.aborted) return;
                 Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
             }
             draw({ previous });

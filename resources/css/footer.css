@@ -1,6 +1,6 @@
 footer { background:#142e22; color:var(--cream); overflow:hidden }
 footer :is(a:not(.button),h2) { color:inherit; text-decoration:none }
-footer a:not(.button):hover { color:#ffdb85; text-decoration:underline }
+@media (hover:hover) and (pointer:fine) { footer a:not(.button):hover { color:#ffdb85; text-decoration:underline } }
 .site-links,.credits { width:min(90%,75rem); margin:auto; display:grid; gap:2rem; text-align:left }
 .site-links { grid-template-columns:2fr 1fr 1fr auto; padding:3rem 0; font-size:.93rem }
 .site-links nav,.site-links > div { display:flex; flex-direction:column; align-items:start; gap:.7rem }
@@ -14,8 +14,9 @@ footer a:not(.button):hover { color:#ffdb85; text-decoration:underline }
     border:1px solid #f6f0df80; background:#fff1; transition:translate .2s ease-out,background .2s ease-out,color .2s ease-out
 }
 .contacts a:nth-child(2) svg { stroke-width:3.5 }
-footer .contacts a:is(:hover,:focus-visible) { background:var(--sun); color:var(--forest); translate:0 -2px }
-.contacts a:active { scale:.96 }
+footer .contacts a:focus-visible { background:var(--sun); color:var(--forest) }
+@media (hover:hover) and (pointer:fine) { footer .contacts a:hover { background:var(--sun); color:var(--forest) } }
+.contacts a:active svg { scale:.96 }
 .credits .creator { display:inline-block; color:#ffdb85; font-weight:600 }
 .credits { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.75rem; border-top:1px solid #f6f0df40; padding:1.4rem 0; font-size:.85rem }
 @media(max-width:880px) {

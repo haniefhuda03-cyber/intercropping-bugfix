@@ -4,14 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="/theme.js"></script>
-    @hasSection('account-motion')
-        <style id="account-motion">@view-transition { navigation: auto }</style>
-    @endif
     <title>@yield('title') · Intercropping</title>
     <link rel="icon" href="/image/kebun.svg" type="image/svg+xml">
     @vite(['resources/css/app.css', 'resources/css/storybook.css', 'resources/js/app.js'])
 </head>
-<body id="top" class="@yield('body')">
+<body data-shell id="top" class="@yield('body')">
 <a href="#main" class="skip">Lewati ke isi</a>
 <header><nav aria-label="Navigasi utama">
     <a href="/" class="brand"><img src="/image/kebun.svg" width="40" height="40" alt="">Intercropping</a>
@@ -55,7 +52,8 @@
         <button id="menu" class="quiet" aria-label="Menu" aria-controls="{{ auth()->check() ? 'routes' : 'tour' }}" aria-expanded="false"><x-icon name="menu" /></button>
     @endif
 </nav></header>
-<main id="main">
+<div class="sr-only" role="status" id="navigation-status"></div>
+<main id="main" tabindex="-1">
     @if(session('status'))<p class="note" role="status">{{ ['verification-failed'=>'Gagal mengirim tautan verifikasi. Silakan kirim ulang.', 'verification-link-sent'=>'Tautan verifikasi dikirim.', 'profile-updated'=>'Profil disimpan.', 'password-updated'=>'Kata sandi diperbarui.'][session('status')] ?? session('status') }}</p>@endif
     @foreach($errors->getBags() as $bag)
         <ul class="note error" role="alert">@foreach($bag->all() as $error)<li>{{ $error }}</li>@endforeach</ul>

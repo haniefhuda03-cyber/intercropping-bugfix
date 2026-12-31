@@ -8,6 +8,12 @@
 6. Bila permintaan gagal, periksa koneksi lalu pilih Coba lagi. Jika sesi berakhir, masuk kembali. Gunakan Lupa kata sandi untuk pemulihan via email. Penggantian email memerlukan verifikasi ulang.
 7. Untuk mencabut akses, admin mencari akun dan memilih Cabut akses pada perangkatnya. Periksa catatan aktivitas. Selesaikan sesi dengan Keluar, terutama pada perangkat bersama.
 
+## Navigasi dan tampilan
+
+Tekan Ctrl+K atau ⌘K setelah masuk untuk mencari halaman atau parameter grafik. Tombol Escape menutup dialog. Gunakan menu Aksesibilitas untuk mengubah ukuran teks, kontras, gerakan, kursor dan bilah gulir. Pilihan tema terang, otomatis dan gelap tersedia di bar atas atau dalam menu pada layar kecil.
+
+Tombol Kembali dan Maju memuat ulang data sesuai izin saat itu. Terapkan ulang filter Histori bila perlu. Jika koneksi terputus setelah mengirim formulir, muat ulang dan periksa hasilnya sebelum mencoba kembali.
+
 ## Bagaimana penyiraman bekerja?
 
 Perhatikan waktu ukur dan waktu terima. “Pengukuran terlambat” berarti sampel sudah berumur lebih dari 20 detik meskipun baru diterima. “Periksa jam perangkat” menandakan waktu ukur mendahului server lebih dari 20 detik. “Belum terkonfirmasi” berarti status relay di layar hanya laporan lama atau belum bisa dinilai kesegarannya.

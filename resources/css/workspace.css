@@ -25,13 +25,13 @@ body:not(.storybook) :is(.grid-cards,.history,.irrigation,.trends) h2,body:not(.
 body:not(.storybook) main :is(button:not(.quiet,.danger,.reveal-key),a.button:not(.quiet)) {
     --fill:var(--sun); border:1.5px solid var(--forest); color:var(--forest); box-shadow:0 2.5px 0 var(--forest)
 }
-body:not(.storybook) main :is(button:not(.quiet,.danger,.reveal-key),a.button:not(.quiet)):hover {
+@media (hover:hover) and (pointer:fine) { body:not(.storybook) main :is(button:not(.quiet,.danger,.reveal-key),a.button:not(.quiet)):hover {
     --fill:#ffdd8a; box-shadow:0 4px 0 var(--forest)
-}
+} }
 body:not(.storybook) main :is(.button.quiet,button.quiet:not(.reveal-key)) { border:1px solid var(--edge-ink) }
 body:not(.storybook) main .danger { border:1px solid #661c25; box-shadow:0 2px 0 #661c25 }
-body:not(.storybook) main .danger:hover { --fill:#87212c; box-shadow:0 4px 0 #661c25 }
-body:not(.storybook) main :is(.button,button):active { translate:0 1px }
+@media (hover:hover) and (pointer:fine) { body:not(.storybook) main .danger:hover { --fill:#87212c; box-shadow:0 4px 0 #661c25 } }
+body:not(.storybook) main :is(.button,button):active { box-shadow:none }
 body:not(.storybook) .grid-cards .stack > button { margin-top:auto; align-self:start; padding-inline:1.6rem }
 body:not(.storybook) .stack h2 svg,.trends h2 svg { color:var(--leaf); width:1.65rem; height:1.65rem; flex:none }
 body:not(.storybook) .item:last-child { border:0; padding-bottom:0 }
@@ -54,7 +54,7 @@ body:not(.storybook) .item:last-child { border:0; padding-bottom:0 }
 .metrics article.panel { background:linear-gradient(135deg,var(--surface) 45%,color-mix(in srgb,var(--surface),var(--accent,var(--leaf)) 14%)) }
 .metrics article h2 { font-weight:620; color:var(--ink) }
 .metrics strong { font-weight:700; letter-spacing:-.055em }
-.metrics article.panel:hover { box-shadow:3px 5px 0 var(--edge-ink) }
+@media (hover:hover) and (pointer:fine) { .metrics article.panel:hover { box-shadow:3px 5px 0 var(--edge-ink) } }
 .metrics article:has(#relay-note) { position:relative; isolation:isolate; overflow:hidden }
 [data-page=dashboard] .metrics article.panel:has(#relay-note) { background:var(--forest); color:#fffdf1 }
 [data-page=dashboard] .metrics article:has(#relay-note) h2 svg { color:var(--sun) }
@@ -67,7 +67,7 @@ body:not(.storybook) .item:last-child { border:0; padding-bottom:0 }
 [data-page=statussiram] #relay-note { margin-left:.7rem; background:var(--surface); border-radius:2rem; padding:.3rem .65rem }
 [data-page=statussiram] #m-relay { font-size:2.8rem }
 .table-wrap th { color:var(--ink); background:var(--wash); border-bottom-color:var(--edge-ink) }
-.table-wrap tr:hover { background:color-mix(in srgb,var(--surface) 68%,var(--sun)) }
+@media (hover:hover) and (pointer:fine) { .table-wrap tbody tr:hover { background:color-mix(in srgb,var(--surface) 68%,var(--sun)) } }
 .table-wrap td:last-child { color:var(--leaf) }
 @media(max-width:1100px) {
     body:not(.storybook,.account)::before { background-position:center,center,center 25%; height:35rem }

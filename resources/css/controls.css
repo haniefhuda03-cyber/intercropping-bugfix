@@ -18,7 +18,7 @@ body:has(dialog[open]) { overflow:hidden }
 .segments input { position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; z-index:1 }
 .segments input + span { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.38rem; min-height:40px; border-radius:inherit; padding:.45rem .75rem; color:var(--muted); transition:background .22s ease-out,color .22s ease-out,box-shadow .22s ease-out }
 .segments:has(legend:not(.sr-only)) label { background:var(--wash) }
-.segments label:hover > span { color:var(--leaf); background:var(--surface) }
+@media (hover:hover) and (pointer:fine) { .segments label:hover > span { color:var(--leaf); background:var(--surface) } }
 .segments input:checked + span { color:var(--on-leaf); background:var(--leaf); box-shadow:0 3px 6px #172d2214 }
 .segments input:focus-visible + span { outline:3px solid var(--focus); outline-offset:2px }
 .segments label:active span { scale:.96 }
@@ -50,26 +50,26 @@ dialog::backdrop { background:#0d231d50; backdrop-filter:blur(5px) }
 #commands p { font-size:.85rem; margin:1rem .5rem .5rem; color:var(--muted) }
 #matches { padding:.4rem; max-height:42dvh; overflow:auto }
 #matches :is(a,button) { width:100%; min-height:44px; padding:.6rem .8rem; font-weight:600; font-size:.94rem; border-radius:1rem; display:flex; align-items:center; gap:.6rem; justify-content:flex-start; color:var(--leaf); --fill:transparent; text-decoration:none }
-#matches :is(a,button):is(:hover,:focus-visible) { background:var(--wash); box-shadow:none; translate:none }
+#matches :is(a,button):focus-visible { background:var(--wash) }
+@media (hover:hover) and (pointer:fine) { #matches :is(a,button):hover { background:var(--wash); box-shadow:none; translate:none } }
 @media(max-width:520px) {
     #preferences,#commands { inset:auto 0 0; width:100%; max-width:none; padding:1rem 5% max(1rem,env(safe-area-inset-bottom)); border-radius:1.55rem 1.55rem 0 0; max-height:94dvh; transform-origin:50% 100% }
 }
-button,.button { transition:translate .2s ease-out,box-shadow .2s ease-out }
+button,.button { transition:box-shadow .2s ease-out }
 button:active::before,.button:active::before { transform:scale(.96) }
-.motion-tools button:active { scale:.96 }
-@media(hover:hover) {
-    button:hover,.button:hover { translate:0 -2px; box-shadow:0 5px 12px #102a211c }
+@media (hover:hover) and (pointer:fine) {
+    button:hover,.button:hover { box-shadow:0 5px 12px #102a211c }
     .actions a:hover svg { translate:0 2px }
 }
 .password-entry { position:relative }
 .password-entry input[name] { padding-right:3.25rem }
 .password-entry .reveal-key { position:absolute; right:3px; bottom:1px; min-height:44px; width:44px; padding:0; color:var(--muted); background:none; translate:none; box-shadow:none }
-.password-entry .reveal-key:hover { color:var(--leaf) }
+@media (hover:hover) and (pointer:fine) { .password-entry .reveal-key:hover { color:var(--leaf) } }
 .reveal-key::before,.reveal-key[aria-pressed=true] .eye-open,.reveal-key[aria-pressed=false] .eye-closed { display:none }
 .reveal-key svg { width:21px; height:21px }
 .password-entry input::-ms-reveal { display:none }
 select { appearance:none; padding-right:2.6rem; cursor:pointer; border-radius:2rem; background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%); background-position:right 1.22rem center,right .85rem center; background-size:.38rem .38rem; background-repeat:no-repeat }
-input:not([type=radio],[type=checkbox]):hover,select:hover { border-color:var(--leaf) }
+@media (hover:hover) and (pointer:fine) { input:not([type=radio],[type=checkbox]):hover,select:hover { border-color:var(--leaf) } }
 @supports (appearance:base-select) {
     select,select::picker(select) { appearance:base-select }
     select { display:flex; align-items:center; padding:0 1rem; background-image:none }

@@ -1,13 +1,14 @@
 header nav { position:relative; font-size:.9rem }
 #menu { display:none }
 #quick { width:40px; padding:.55rem }
-.dock { display:flex; align-items:center; position:relative; isolation:isolate; margin-right:auto; gap:.15rem; padding:.25rem; border-radius:2.5rem; background:color-mix(in srgb,var(--wash) 72%,transparent) }
+.dock { overflow:clip; overflow-clip-margin:5px; display:flex; align-items:center; position:relative; isolation:isolate; margin-right:auto; gap:.15rem; padding:.25rem; border-radius:2.5rem; background:color-mix(in srgb,var(--wash) 72%,transparent) }
 .dock::before { content:''; position:absolute; left:0; top:0; width:var(--w); height:var(--h); translate:var(--x) var(--y); opacity:var(--lit,0); z-index:-1; border-radius:inherit; background:linear-gradient(165deg,#fff2,transparent 63%),var(--surface); box-shadow:inset 0 1px 1px #fffa,0 2px 9px #17341616; transition:translate .28s cubic-bezier(.2,.82,.3,1.13),width .23s ease-out,opacity .2s ease-out }
-.dock a { justify-content:center; min-height:40px; padding:.6rem .86rem; border-radius:1.6rem; color:var(--muted); transition:scale .23s cubic-bezier(.2,.8,.3,1.4),color .2s ease-out }
-.dock a:is(:hover,:focus-visible,[aria-current]) { color:var(--leaf) }
+.dock a { justify-content:center; min-height:40px; padding:.6rem .86rem; border-radius:1.6rem; color:var(--muted); transition:color .2s ease-out }
+.dock a:is(:focus-visible,[aria-current]) { color:var(--leaf) }
+@media (hover:hover) and (pointer:fine) { .dock a:hover { color:var(--leaf) } }
 .dock [aria-current] { font-weight:750 }
-@media(hover:hover) { .dock a:hover { scale:1.045 } }
-.dock a:active { scale:.96 }
+@media (hover:hover) and (pointer:fine) { .dock a:hover svg { transform:scale(1.08) } }
+.dock svg { transition:transform .2s ease-out }
 header {
     --fold:0; --wide:min(94%,83rem); --narrow:min(var(--wide),max(71rem,79%));
     position:sticky; top:calc(1.3rem - .7rem * var(--fold)); z-index:10;
@@ -22,18 +23,19 @@ header:has(.routes a:nth-child(5)) { --narrow:min(var(--wide),max(81rem,84%)) }
 header:has(#menu) { container: topbar / inline-size }
 header nav { width:100%; padding:.62rem .95rem .62rem 1.35rem; gap:.8rem }
 header .guest { gap:.6rem }
-header .guest a,.logout { min-height:40px; padding:.48rem 1rem; border-radius:2rem; border:1.5px solid var(--forest); font-weight:660; box-shadow:0 2px 0 var(--forest); transition:translate .21s ease-out,box-shadow .21s ease-out,background .21s ease-out,color .21s ease-out }
+header .guest a,.logout { min-height:40px; padding:.48rem 1rem; border-radius:2rem; border:1.5px solid var(--forest); font-weight:660; box-shadow:0 2px 0 var(--forest); transition:box-shadow .21s ease-out,background .21s ease-out,color .21s ease-out }
 header .guest .button { --fill:var(--sun); color:var(--forest) }
-header .guest .button:hover { --fill:#ffe29c; color:var(--forest) }
+@media (hover:hover) and (pointer:fine) { header .guest .button:hover { --fill:#ffe29c; color:var(--forest) } }
 header .guest .signin { color:var(--ink); background:var(--surface); border-color:var(--ink); box-shadow:0 2px 0 var(--ink) }
-header .guest .signin:is(:hover,[aria-current]) { background:var(--leaf); color:var(--on-leaf) }
-header .guest a:hover { translate:0 -2px }
-header .guest a:active { translate:0 1px; box-shadow:none }
+header .guest .signin[aria-current] { background:var(--leaf); color:var(--on-leaf) }
+@media (hover:hover) and (pointer:fine) { header .guest .signin:hover { background:var(--leaf); color:var(--on-leaf) } }
+@media (hover:hover) and (pointer:fine) { header .guest a:hover { box-shadow:0 4px 0 var(--forest) } }
+header .guest a:active { box-shadow:none }
 header .guest a svg,header .logout svg { transition:transform .24s ease-out }
-header .guest a:hover svg,header .logout:hover svg { transform:translateX(2px) }
+@media (hover:hover) and (pointer:fine) { header .guest a:hover svg,header .logout:hover svg { transform:translateX(2px) } }
 header .logout { --fill:color-mix(in srgb,var(--error) 9%,var(--surface)); color:var(--error); border-color:var(--error); box-shadow:0 2px 0 var(--error) }
-header .logout:hover,.danger:hover { --fill:#ac3039; color:#fff; box-shadow:0 3px 0 #672026 }
-header .logout:active { translate:0 1px; box-shadow:none }
+@media (hover:hover) and (pointer:fine) { header .logout:hover,.danger:hover { --fill:#ac3039; color:#fff; box-shadow:0 3px 0 #672026 } }
+header .logout:active { box-shadow:none }
 .storybook header { position:fixed; margin:0; left:50%; transform:translateX(-50%); background:color-mix(in srgb,var(--surface) 90%,transparent) }
 .storybook header nav { padding-block:calc(.62rem - .25rem * var(--fold)) }
 html { scroll-padding-top:7rem }

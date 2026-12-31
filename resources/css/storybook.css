@@ -37,11 +37,11 @@
 .hero-links { display:flex; align-items:center; flex-wrap:wrap; gap:.9rem; justify-content:center }
 .storybook main .button,.sunset .button,.explore { padding:.85rem 1.35rem; gap:.9rem; font-size:.94rem; border:1.6px solid var(--forest); box-shadow:0 3px 0 var(--forest); --fill:var(--sun); color:#182f24 }
 .storybook .button svg,.explore svg { transition:transform .22s ease-out }
-.storybook .button:hover svg { transform:translateX(3px) }
-.storybook :is(main,footer) .button:hover { --fill:#ffe29c; color:#142d22; box-shadow:0 5px 0 var(--forest) }
+@media (hover:hover) and (pointer:fine) { .storybook .button:hover svg { transform:translateX(3px) } }
+@media (hover:hover) and (pointer:fine) { .storybook :is(main,footer) .button:hover { --fill:#ffe29c; color:#142d22; box-shadow:0 5px 0 var(--forest) } }
 .explore { display:flex; align-items:center; gap:.55rem; text-decoration:none; font-weight:625; color:var(--forest); border-radius:3rem; background:#fffef6; transition:translate .22s ease-out }
-.explore:hover { color:var(--forest); translate:0 -2px }
-.explore:hover svg { transform:translateY(3px) }
+@media (hover:hover) and (pointer:fine) { .explore:hover { color:var(--forest) } }
+@media (hover:hover) and (pointer:fine) { .explore:hover svg { transform:translateY(3px) } }
 .hill { position:absolute; bottom:-1px; width:100%; height:clamp(2rem,4vw,5rem); fill:var(--bg); pointer-events:none }
 .sky { translate:0 var(--depth,0px); position:absolute; width:10%; top:28%; left:19%; color:#21363696; animation:soar 12s ease-in-out infinite alternate }
 .sky::before { content:''; position:absolute; inset:-38% -80% 20% -180%; background:radial-gradient(ellipse,#fffdf389,transparent 69%); animation:drift 22s ease-in-out infinite alternate }
@@ -56,7 +56,7 @@
 .pin:nth-child(2) { left:79%; top:55% }
 .pin:nth-child(3) { left:47%; top:79% }
 [data-theme=dark] :is(.pin summary,.motion-tools button,.pin p) { background:#13292ef7; color:#fff9e7; border-color:#a9cca978 }
-[data-theme=dark] :is(.pin summary,.motion-tools button):hover { background:#244347 }
+@media (hover:hover) and (pointer:fine) { [data-theme=dark] :is(.pin summary,.motion-tools button):hover { background:#244347 } }
 .pin[open] p { animation:unfold .22s ease-out; transform-origin:top }
 .pin[open] { z-index:3 }
 .pin summary,.motion-tools button { box-shadow:0 3px 15px #18271135; background:#fffbedf5; color:#203d2d; border:1px solid #fff; border-radius:3rem; transition:transform .2s ease-out }
@@ -69,7 +69,8 @@
 .pin summary::before { height:2.15rem; width:1.5px; box-shadow:0 0 3px #0004 }
 .pin summary::after { width:.65rem; height:.65rem; border-radius:50%; margin:1.86rem 0 0 -.27rem; box-shadow:0 0 0 6px #fff7; animation:ripple 2.8s ease-out infinite }
 @keyframes ripple { 70%,100% { box-shadow:0 0 0 14px #fff0 } }
-.pin[open] summary,.pin summary:hover,.motion-tools button:hover { transform:translateY(-3px); background:#fff }
+.pin[open] summary { background:#fff; box-shadow:0 4px 12px #102a2133 }
+@media (hover:hover) and (pointer:fine) { .pin[open] summary,.pin summary:hover,.motion-tools button:hover { background:#fff; box-shadow:0 4px 12px #102a2133 } }
 .pin p { position:absolute; top:calc(100% + .45rem); left:50%; transform:translateX(-50%); width:min(16rem,80vw); font-size:.88rem; padding:1rem; border-radius:1rem; box-shadow:0 6px 20px #0002; background:#fffbed }
 .pin:last-child p { top:auto; bottom:calc(100% + .45rem) }
 .motion-tools { position:absolute; z-index:3; bottom:11%; right:5%; display:flex; gap:.6rem }

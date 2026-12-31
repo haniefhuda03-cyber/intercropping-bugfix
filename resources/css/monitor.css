@@ -17,8 +17,7 @@
 #choices { padding:.4rem; margin-top:.35rem; border-radius:1.2rem; box-shadow:var(--lift); z-index:5; animation:unfold .23s ease-out }
 #choices li { border-radius:.85rem }
 .picker select { max-width:min(60vw,22rem) }
-.metrics article { transition:box-shadow .25s ease-out,translate .25s ease-out }
-.metrics article:hover { translate:0 -3px }
+.metrics article { transition:box-shadow .25s ease-out }
 [data-contrast] .metrics article { border-color:var(--line) }
 [data-page=dashboard] .metrics article { overflow:hidden; padding-bottom:0 }
 [data-page=dashboard] article:has(#relay-note) { display:block; padding-bottom:.85rem }
@@ -38,7 +37,7 @@
 .table-wrap :is(td,th):first-child { position:sticky; left:0; box-shadow:4px 0 8px #13251609 }
 .table-wrap th:first-child { z-index:2 }
 .table-wrap td:first-child { background:inherit }
-.table-wrap tbody tr:nth-child(odd):not(:hover) { background:var(--surface) }
+:where(.table-wrap) tbody tr:nth-child(odd) { background:var(--surface) }
 .table-wrap th { z-index:1 }
 .table-wrap td:last-child { color:var(--leaf); font-weight:700 }
 @media(max-width:1050px) {

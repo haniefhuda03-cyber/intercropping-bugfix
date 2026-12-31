@@ -1,6 +1,5 @@
 @extends('layouts.base')
 @section('body', 'orchard account')
-@section('account-motion', 'on')
 @section('title', $title)
 @section('content')
 <div @class(['account-book', 'reverse'=>in_array($mode, ['register','forgot','reset'])])>

@@ -12,7 +12,7 @@
 .features .feature-tab:last-child { border-start-end-radius:1.48rem }
 .features .feature-tab + .feature-tab { border-left:1.5px solid var(--ink) }
 .feature-tab[aria-selected=true] { --fill:var(--sun); color:#122f22 }
-.feature-tab:hover { color:var(--on-leaf); --fill:var(--leaf); translate:none; box-shadow:none }
+@media (hover:hover) and (pointer:fine) { .feature-tab:hover { color:var(--on-leaf); --fill:var(--leaf); translate:none; box-shadow:none } }
 .feature-tab:focus-visible { outline-offset:-5px }
 .feature-tab span { display:grid; place-items:center; border:1px solid currentColor; font-size:.8rem; width:1.55rem; height:1.55rem; border-radius:50% }
 .spread { padding:clamp(1rem,2.3vw,2rem); display:grid; align-items:center; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.6rem; text-align:left }
@@ -35,7 +35,7 @@
 .journey { background:linear-gradient(var(--bg),var(--wash) 30%) }
 .steps .plate { order:-1 }
 .step-note { display:inline-flex; align-items:center; gap:.6rem; font-size:.9rem; font-weight:620; color:var(--leaf) }
-@media(hover:hover) {
+@media (hover:hover) and (pointer:fine) {
     .plate { transition:transform .32s ease-out,box-shadow .32s ease-out }
     .spread:hover .plate { transform:translateY(-5px) rotate(-.6deg); box-shadow:0 8px 18px #12362419 }
     .spread:hover .plate :is(img,svg) { transform:scale(1.06) rotate(-1.5deg) }
@@ -54,7 +54,7 @@
 .wordmark span { display:block; transition:transform .38s cubic-bezier(.3,.8,.32,1.5),color .3s ease-out }
 .wordmark span:nth-child(4n+1) { color:#ffdb85; rotate:-4deg }
 .wordmark span:nth-child(4n+3) { color:#c4da97; rotate:3deg }
-.wordmark span:hover { color:#f7b183; transform:translateY(-9%) rotate(-5deg) }
+@media (hover:hover) and (pointer:fine) { .wordmark span:hover { color:#f7b183 } }
 @media(max-width:760px) {
     .spread { grid-template-columns:minmax(0,1fr); gap:.55rem; padding:.8rem }
     .spread-copy { padding:1rem .4rem }

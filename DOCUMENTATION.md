@@ -4,6 +4,12 @@
 
 Sesi Laravel memakai ID numerik. Login memakai username. Registrasi publik tidak memberikan hak akses kebun. Pengguna harus memverifikasi email dan memperoleh izin untuk setiap perangkat. Admin terverifikasi dapat mengakses semua perangkat. Panel /admin mencatat pembuatan perangkat dan perubahan akses secara transaksional dalam access_events. Admin awal dibuat melalui Artisan. Pencabutan berlaku pada permintaan berikutnya. Data yang sudah diunduh tidak dapat ditarik kembali.
 
+## Navigasi dan pembaruan
+
+Laravel merender respons HTML lengkap, termasuk validasi, redirect dan izin. Untuk navigasi internal, browser mengambil HTML same-origin tanpa cache dan mengganti isi utama sambil mempertahankan preferensi tampilan. Navigasi yang lebih baru membatalkan GET sebelumnya. Formulir POST hanya dikirim sekali selama menunggu hasil. Unduhan, tautan eksternal, tab baru dan jangkar di halaman yang sama menggunakan perilaku khusus masing-masing.
+
+Saat tampilan dilepas, browser membatalkan pengambilan data, menghentikan timer dan observer, serta membuang grafik. Tombol Kembali dan Maju meminta ulang halaman dari Laravel. Perubahan sesi melalui formulir memberi tahu tab lain yang mendukung BroadcastChannel agar memuat ulang. Browser memuat dokumen baru jika struktur atau versi aset berubah. Pembaruan nilai sensor di halaman aktif tetap memakai API.
+
 ## Pembacaan
 
 Peramban menggunakan cookie sesi same-origin. Selain aliran notifikasi, API mengembalikan JSON, 401 untuk tamu, 403 untuk akun belum terverifikasi atau perangkat tanpa izin, 422 untuk parameter salah. Parameter device_id berupa ID numerik database, berbeda dengan kode eksternal MQTT.
