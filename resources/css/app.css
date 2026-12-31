@@ -58,8 +58,8 @@ button,.button { display:inline-flex; align-items:center; justify-content:center
 button::before,.button::before { content:''; position:absolute; inset:0; border-radius:inherit; z-index:-1; background:var(--fill); transition:transform .2s ease-out,background .2s ease-out }
 @media (hover:hover) and (pointer:fine) { button:hover,.button:hover { --fill:var(--hover); color:var(--on-leaf) } }
 input[type=checkbox] { vertical-align:middle }
-input:not([type=radio],[type=checkbox]):focus { outline:none; border-color:var(--leaf); box-shadow:0 0 0 3px color-mix(in srgb,var(--leaf) 17%,transparent) }
-:root[data-contrast] input:focus-visible { outline:3px solid var(--focus) }
+input:not([type=radio],[type=checkbox]):focus-within { outline:none; border-color:var(--leaf); box-shadow:0 0 0 3px color-mix(in srgb,var(--leaf) 17%,transparent) }
+:root[data-contrast] input:focus-visible, input:is([type=date],[type=time]):focus-within { outline:3px solid var(--focus) }
 .quiet { --fill:var(--wash); color:var(--leaf) }
 button:disabled,[aria-disabled=true] { opacity:.5; pointer-events:none }
 .error,summary { color:var(--error) }
