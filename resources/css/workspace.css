@@ -55,15 +55,9 @@ body:not(.storybook) .item:last-child { border:0; padding-bottom:0 }
 .metrics article h2 { font-weight:620; color:var(--ink) }
 .metrics strong { font-weight:700; letter-spacing:-.055em }
 @media (hover:hover) and (pointer:fine) { .metrics article.panel:hover { box-shadow:3px 5px 0 var(--edge-ink) } }
-.metrics article:has(#relay-note) { position:relative; isolation:isolate; overflow:hidden }
 [data-page=dashboard] .metrics article.panel:has(#relay-note) { background:var(--forest); color:#fffdf1 }
 [data-page=dashboard] .metrics article:has(#relay-note) h2 svg { color:var(--sun) }
-[data-page=dashboard] .metrics article:has(#relay-note)::after {
-    content:''; position:absolute; z-index:-1; inset:28% -7% -28% 28%; opacity:.22; rotate:-12deg;
-    background:repeating-radial-gradient(ellipse at 100% 120%,transparent 0 11px,#e6fbb3 12px 13px,transparent 14px 20px)
-}
 [data-page=statussiram] .metrics article { padding:1.6rem }
-[data-page=statussiram] .metrics article::after { content:''; position:absolute; inset:0; z-index:-1; background:var(--horizon) right 75%/cover; mask-image:linear-gradient(90deg,transparent 20%,black 85%) }
 [data-page=statussiram] #relay-note { margin-left:.7rem; background:var(--surface); border-radius:2rem; padding:.3rem .65rem }
 [data-page=statussiram] #m-relay { font-size:2.8rem }
 .table-wrap th { color:var(--ink); background:var(--wash); border-bottom-color:var(--edge-ink) }
@@ -79,8 +73,7 @@ body:not(.storybook) .item:last-child { border:0; padding-bottom:0 }
     .garden-title .eyebrow { font-size:.65rem; margin-bottom:.5rem }
     .notice { padding:.55rem .85rem; font-size:.82rem; margin-block:1rem }
     .garden-title h1 { font-size:clamp(1.95rem,7.6vw,2.6rem) }
-    [data-page=statussiram] .metrics article::after { opacity:.5; mask-image:linear-gradient(90deg,transparent 35%,black) }
-    [data-page=statussiram] #relay-note { margin-left:0 }
+        [data-page=statussiram] #relay-note { margin-left:0 }
 }
 @media(max-width:480px) {
     body:not(.storybook) .panel { border-radius:1.1rem }

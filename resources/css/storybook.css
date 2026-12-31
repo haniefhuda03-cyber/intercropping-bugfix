@@ -55,8 +55,7 @@
 .pin { width:max-content; position:absolute; pointer-events:auto; left:19%; top:62%; transform:translate(-50%,-100%); color:#243d2d }
 .pin:nth-child(2) { left:79%; top:55% }
 .pin:nth-child(3) { left:47%; top:79% }
-[data-theme=dark] :is(.pin summary,.motion-tools button,.pin p) { background:#13292ef7; color:#fff9e7; border-color:#a9cca978 }
-@media (hover:hover) and (pointer:fine) { [data-theme=dark] :is(.pin summary,.motion-tools button):hover { background:#244347 } }
+[data-theme=dark] :is(.pin summary,.motion-tools button,.pin p) { --pin-active:#244347; background:#13292e; color:#fff9e7; border-color:#a9cca978 }
 .pin[open] p { animation:unfold .22s ease-out; transform-origin:top }
 .pin[open] { z-index:3 }
 .pin summary,.motion-tools button { box-shadow:0 3px 15px #18271135; background:#fffbedf5; color:#203d2d; border:1px solid #fff; border-radius:3rem; transition:transform .2s ease-out }
@@ -69,8 +68,8 @@
 .pin summary::before { height:2.15rem; width:1.5px; box-shadow:0 0 3px #0004 }
 .pin summary::after { width:.65rem; height:.65rem; border-radius:50%; margin:1.86rem 0 0 -.27rem; box-shadow:0 0 0 6px #fff7; animation:ripple 2.8s ease-out infinite }
 @keyframes ripple { 70%,100% { box-shadow:0 0 0 14px #fff0 } }
-.pin[open] summary { background:#fff; box-shadow:0 4px 12px #102a2133 }
-@media (hover:hover) and (pointer:fine) { .pin[open] summary,.pin summary:hover,.motion-tools button:hover { background:#fff; box-shadow:0 4px 12px #102a2133 } }
+.pin[open] summary { background:var(--pin-active,#fff); box-shadow:0 4px 12px #102a2133 }
+@media (hover:hover) and (pointer:fine) { .pin summary:hover,.motion-tools button:hover { background:var(--pin-active,#fff); box-shadow:0 4px 12px #102a2133 } }
 .pin p { position:absolute; top:calc(100% + .45rem); left:50%; transform:translateX(-50%); width:min(16rem,80vw); font-size:.88rem; padding:1rem; border-radius:1rem; box-shadow:0 6px 20px #0002; background:#fffbed }
 .pin:last-child p { top:auto; bottom:calc(100% + .45rem) }
 .motion-tools { position:absolute; z-index:3; bottom:11%; right:5%; display:flex; gap:.6rem }

@@ -70,6 +70,6 @@
         <img src="/image/senja.webp" width="1536" height="546" alt="" loading="lazy">
     </div>
     <x-site-links />
-    <div class="wordmark" aria-hidden="true">@foreach(str_split('Intercropping') as $letter)<span>{{ $letter }}</span>@endforeach</div>
+    <div class="wordmark" aria-hidden="true">@foreach(str_split('Intercropping') as $letter)<span><span>{{ $letter }}</span></span>@endforeach</div>
 </footer>
 @endsection

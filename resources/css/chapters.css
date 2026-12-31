@@ -51,10 +51,10 @@
 .sunset::after { content:''; position:absolute; inset:0; background:linear-gradient(var(--wash),transparent 65%,#142e22); z-index:-1 }
 .sunset .button { margin-top:1.6rem }
 .wordmark { display:flex; justify-content:center; font:550 12.65vw/1.28 var(--serif); letter-spacing:-.073em; padding:1vw 0 4vw }
-.wordmark span { display:block; transition:transform .38s cubic-bezier(.3,.8,.32,1.5),color .3s ease-out }
-.wordmark span:nth-child(4n+1) { color:#ffdb85; rotate:-4deg }
-.wordmark span:nth-child(4n+3) { color:#c4da97; rotate:3deg }
-@media (hover:hover) and (pointer:fine) { .wordmark span:hover { color:#f7b183 } }
+.wordmark span span { display:block; pointer-events:none; transition:transform .38s cubic-bezier(.3,.8,.32,1.5),color .3s ease-out }
+.wordmark > span:nth-child(4n+1) span { color:#ffdb85; rotate:-4deg }
+.wordmark > span:nth-child(4n+3) span { color:#c4da97; rotate:3deg }
+@media (hover:hover) and (pointer:fine) { .wordmark > span:hover span { color:#f7b183; transform:translateY(-9%) rotate(-5deg) } }
 @media(max-width:760px) {
     .spread { grid-template-columns:minmax(0,1fr); gap:.55rem; padding:.8rem }
     .spread-copy { padding:1rem .4rem }
@@ -70,5 +70,6 @@
     :root:not([data-size="100"]) .feature-tab { font-size:.67rem }
 }
 
-:is([data-still],.paused) :is(.wordmark span,.feature-tab svg,.spread .plate,.spread .plate img,.spread .plate svg):hover,
+:is([data-still],.paused) .wordmark > span:hover span,
+:is([data-still],.paused) :is(.feature-tab svg,.spread .plate,.spread .plate img,.spread .plate svg):hover,
 :is([data-still],.paused) .spread:hover .plate :is(img,svg) { transform:none }
