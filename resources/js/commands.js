@@ -46,7 +46,7 @@ export function setupCommands(signal) {
     trigger.onclick = open;
     search.oninput = filter;
     document.addEventListener('keydown', event => {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]')) {
+        if (!trigger.closest('[inert]') && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]')) {
             event.preventDefault();
             open();
         }

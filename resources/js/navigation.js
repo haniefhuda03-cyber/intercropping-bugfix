@@ -53,9 +53,14 @@ export function startNavigation(mount) {
         const previousToken = session();
         writing = post;
         const body = form && new FormData(form);
+        const header = document.querySelector('header');
+        const lock = pending => {
+            if (post) main.inert = header.inert = pending;
+        };
+        lock(true);
         if (form && !post) url.search = new URLSearchParams(body);
         notice.classList.add('sr-only');
-        notice.textContent = 'Memuat halaman…';
+        notice.textContent = post ? 'Memproses formulir…' : 'Memuat halaman…';
         main.setAttribute('aria-busy','true');
         form?.setAttribute('aria-busy','true');
         try {
@@ -104,6 +109,7 @@ export function startNavigation(mount) {
                 const commands = doc.querySelector('#commands');
                 if (commands) document.body.append(commands);
                 if (post && previousToken !== session()) channel?.postMessage('changed');
+                lock(false);
                 activate();
                 const alert = main.querySelector('[role=alert], [role=status]:not(:empty)');
                 if (alert) alert.tabIndex = -1;
@@ -129,6 +135,7 @@ export function startNavigation(mount) {
             notice.classList.remove('sr-only');
         } finally {
             if (request === controller) {
+                lock(false);
                 writing = false;
                 main.removeAttribute('aria-busy');
                 form?.removeAttribute('aria-busy');
