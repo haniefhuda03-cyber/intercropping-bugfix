@@ -15,6 +15,8 @@ use JsonException;
 use PDOException;
 use PhpMqtt\Client\ConnectionSettings;
 use PhpMqtt\Client\MqttClient;
+use PhpMqtt\Client\Repositories\MemoryRepository;
+use PhpMqtt\Client\Subscription;
 use Throwable;
 
 class MqttSubscribe extends Command
@@ -79,13 +81,20 @@ class MqttSubscribe extends Command
             }
         };
 
+        $persistent = config('mqtt.persistent_session') === true;
+        $topic = $prefix.'/+/telemetry';
         $retryAt = 0;
         $delay = 1;
         while ($this->running()) {
-            $client = new MqttClient(config('mqtt.host'), config('mqtt.port'), $prefix.'-subscriber');
+            $subscriptions = new MemoryRepository;
+            if ($persistent) {
+                // A resumed session can deliver queued telemetry before the new SUBACK.
+                $subscriptions->addSubscription(new Subscription($topic, 1, $receive));
+            }
+            $client = new MqttClient(config('mqtt.host'), config('mqtt.port'), $prefix.'-subscriber', repository: $subscriptions);
             try {
-                $client->connect($settings, true);
-                $client->subscribe($prefix.'/+/telemetry', $receive, 1);
+                $client->connect($settings, ! $persistent);
+                $client->subscribe($topic, $receive, 1);
                 if ($legacy) {
                     $client->subscribe($legacy, $receive, 1);
                 }

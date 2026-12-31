@@ -52,6 +52,12 @@ Setiap aliran menahan satu proses PHP hingga sekitar 4,5 detik. Gunakan cache be
 
 Jalankan satu `php artisan mqtt:subscribe` per prefix. Gunakan hostname yang sesuai sertifikat dan port TLS broker, biasanya 8883. Isi MQTT_HOST, MQTT_PORT, MQTT_USERNAME, MQTT_PASSWORD, MQTT_PREFIX, MQTT_TLS=true dan bila perlu MQTT_CA_FILE. Gunakan prefix unik tiap instalasi. Batasi ACL broker untuk akun server agar hanya dapat membaca `intercropping/+/telemetry`. Akun ESP32 hanya boleh memublikasikan ke topik perangkat sendiri, misalnya `intercropping/plot-a/telemetry`. Ubah prefix sesuai instalasi. Jangan beri perangkat izin baca topik lain. Tolak akses anonim di produksi.
 
+Untuk instalasi baru, .env.example mengaktifkan **MQTT_PERSISTENT_SESSION=true**. Pada instalasi lama, aktifkan secara eksplisit setelah menyiapkan broker. Jalankan satu worker dengan ID stabil per prefix. Mulai worker dan pastikan langganan aktif sebelum perangkat mengirim data. Setelah mengubah konfigurasi, bangun ulang cache Laravel bila dipakai dan restart worker.
+
+Firmware menerbitkan telemetri v2 pada QoS 0. Untuk menampungnya selama worker berhenti, gunakan broker Mosquitto khusus dengan `queue_qos0_messages true` serta batas antrean yang cukup. Contoh untuk dua perangkat dengan interval lima detik dan gangguan 15 menit adalah `max_queued_messages 500` (360 pesan ditambah cadangan). Sesuaikan juga batas byte dan memori. Pantau pesan terbuang. Untuk pemulihan setelah broker dimulai ulang, gunakan `persistence true` dengan volume tahan restart, interval simpan dan masa berlaku sesi yang sesuai. Uji restart sebelum rilis.
+
+Pemulihan ini berlaku untuk pesan v2 yang sampai di broker selama langganan tersimpan. Perangkat offline, batas antrean, kegagalan sebelum penulisan ke disk dan topik lama masih dapat menyebabkan kehilangan. Hapus sesi lama di broker ketika prefix, izin atau cakupan topik berubah. Untuk kembali ke sesi bersih, setel MQTT_PERSISTENT_SESSION=false dan sambungkan ulang dengan ID yang sama. Tindakan ini membuang pesan yang masih menunggu pada sesi tersebut.
+
 Daftarkan kode plot-a di panel admin terlebih dulu. Pesan v2 maksimal 2.048 byte, tidak retained. Pada broker Mosquitto khusus telemetri, gunakan `retain_available false` agar publikasi retained ditolak sebelum distribusi. Pengaturan ini berlaku untuk seluruh broker. Perlindungan di worker hanya dapat mengenali pesan yang diterima dengan penanda retained. Contoh data sintetis berikut menunjukkan bentuk payload.
 
 ~~~json

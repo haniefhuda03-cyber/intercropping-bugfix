@@ -7,6 +7,7 @@ return [
     'username' => env('MQTT_USERNAME'),
     'password' => env('MQTT_PASSWORD'),
     'tls' => env('MQTT_TLS', true),
+    'persistent_session' => env('MQTT_PERSISTENT_SESSION', false),
     'ca' => env('MQTT_CA_FILE'),
     'prefix' => env('MQTT_PREFIX', 'intercropping'),
     'legacy_topic' => env('MQTT_LEGACY_TOPIC'),

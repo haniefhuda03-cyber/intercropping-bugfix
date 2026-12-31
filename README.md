@@ -33,7 +33,7 @@ Pendaftaran terbuka. Setelah verifikasi email, pengguna meminta izin untuk tiap 
 
 Gunakan PHP 8.3 atau 8.4 dengan PDO MySQL, PDO SQLite untuk worker MQTT, mbstring, XML, GD, ZIP, intl dan ekstensi yang disyaratkan Composer. Gunakan Composer 2, Node 22.12 atau lebih baru, MySQL 8.4, SMTP dan broker MQTT. Di Windows gunakan `Copy-Item .env.example .env` hanya di folder baru yang belum memiliki .env. Di Linux gunakan `cp -n .env.example .env`. Jangan gunakan file .env, sesi, log atau vendor dari snapshot lama.
 
-1. Buat database dan pengguna MySQL khusus. Isi `DB_*`, `APP_URL`, `MAIL_*`, `MQTT_*` di lingkungan lokal. Konfigurasi broker dijelaskan di [dokumentasi teknis](DOCUMENTATION.md).
+1. Buat database dan pengguna MySQL khusus. Isi `DB_*`, `APP_URL`, `MAIL_*`, `MQTT_*` di lingkungan lokal. Untuk pemulihan selama worker berhenti, atur sesi persisten dan antrean broker sesuai [dokumentasi MQTT](DOCUMENTATION.md#mqtt).
 2. Jalankan perintah berikut dari akar checkout. Pembuatan kunci hanya untuk instalasi baru. Pada upgrade gunakan prosedur rotasi kunci terencana jika ada paparan.
 
 ~~~sh
