@@ -2,7 +2,7 @@
 @php($title = ['dashboard'=>'Ringkasan kebun','tabelhistori'=>'Histori sensor','statussiram'=>'Status penyiraman'][$page])
 @section('title', $title)
 @section('content')
-<div class="row heading">
+<div class="row heading garden-title">
     <div><p class="eyebrow">Pemantauan kebun</p><h1>{{ $title }}</h1></div>
     @if($active)
         <x-device-picker :active="$active" :devices="$devices" :searchable="$searchable" />
@@ -21,7 +21,12 @@
             <label>Tanggal (WIB)<input name="date" type="date"></label>
             <label>Dari<input name="start_time" type="time"></label>
             <label>Sampai<input name="end_time" type="time"></label>
-            <label>Baris<select name="per_page">@foreach([10,30,50,100] as $n)<option @selected($n===30)>{{ $n }}</option>@endforeach</select></label>
+            <fieldset class="segments page-size">
+                <legend>Baris per halaman</legend>
+                @foreach([10,30,50,100] as $n)
+                    <label><input type="radio" name="per_page" value="{{ $n }}" @checked($n===30)><span>{{ $n }}</span></label>
+                @endforeach
+            </fieldset>
             <button>Terapkan</button><button type="reset" class="quiet">Reset</button>
         </form>
     @endif
@@ -30,10 +35,7 @@
         <span role="status" class="sr-only" id="announcement"></span>
         <button id="retry" hidden>Coba lagi</button>
     </div>
-    <div id="loading" aria-hidden="true">
-        @for($i = 0; $i < ($page === 'dashboard' ? 8 : 1); $i++)<div></div>@endfor
-    </div>
-    <div id="results" hidden>
+    <div id="results" hidden inert>
         @if($page === 'tabelhistori')
             <section class="panel history">
                 <div class="row export">
@@ -61,10 +63,10 @@
                     <div class="row">
                         <div><h2><x-icon name="chart" />Tren sensor</h2><p id="range"></p></div>
                         <div class="trend-controls">
-                            <fieldset id="chart-mode">
+                            <fieldset id="chart-mode" class="segments">
                                 <legend class="sr-only">Tampilan grafik</legend>
-                                <label><input class="sr-only" type="radio" name="trend" value="focus" checked><span>Fokus</span></label>
-                                <label><input class="sr-only" type="radio" name="trend" value="compare"><span>Bandingkan</span></label>
+                                <label><input type="radio" name="trend" value="focus" checked><span>Fokus</span></label>
+                                <label><input type="radio" name="trend" value="compare"><span>Bandingkan</span></label>
                             </fieldset>
                             <select aria-label="Parameter grafik" id="metric"></select>
                         </div>
@@ -81,7 +83,8 @@
                     </template>
                 </section>
             @else
-                <section class="panel">
+                <section class="panel irrigation">
+                    <img src="/image/siram.webp" width="118" height="107" alt="">
                     <h2>Laporan penyiraman</h2>
                     <p>ON dan OFF menunjukkan laporan relay terakhir. Aliran air dan kondisi pompa perlu diperiksa di kebun.</p>
                 </section>

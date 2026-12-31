@@ -1,0 +1,119 @@
+header nav { position:relative; font-size:.9rem }
+#menu { display:none }
+#quick { width:40px; padding:.55rem }
+.dock { display:flex; align-items:center; position:relative; isolation:isolate; margin-right:auto; gap:.15rem; padding:.25rem; border-radius:2.5rem; background:color-mix(in srgb,var(--wash) 72%,transparent) }
+.dock::before { content:''; position:absolute; left:0; top:0; width:var(--w); height:var(--h); translate:var(--x) var(--y); opacity:var(--lit,0); z-index:-1; border-radius:inherit; background:linear-gradient(165deg,#fff2,transparent 63%),var(--surface); box-shadow:inset 0 1px 1px #fffa,0 2px 9px #17341616; transition:translate .28s cubic-bezier(.2,.82,.3,1.13),width .23s ease-out,opacity .2s ease-out }
+.dock a { justify-content:center; min-height:40px; padding:.6rem .86rem; border-radius:1.6rem; color:var(--muted); transition:scale .23s cubic-bezier(.2,.8,.3,1.4),color .2s ease-out }
+.dock a:is(:hover,:focus-visible,[aria-current]) { color:var(--leaf) }
+.dock [aria-current] { font-weight:750 }
+@media(hover:hover) { .dock a:hover { scale:1.045 } }
+.dock a:active { scale:.96 }
+header {
+    --fold:0; --wide:min(94%,83rem); --narrow:min(var(--wide),max(71rem,79%));
+    position:sticky; top:calc(1.3rem - .7rem * var(--fold)); z-index:10;
+    width:calc(var(--wide) * (1 - var(--fold)) + var(--narrow) * var(--fold));
+    margin:1.3rem auto 0; border:1.5px solid var(--ink); border-radius:4rem;
+    background:color-mix(in srgb,var(--surface) 94%,transparent); backdrop-filter:blur(18px) saturate(145%);
+    box-shadow:0 3px 0 var(--ink),0 12px 28px rgb(16 38 28 / calc(.12 * var(--fold)))
+}
+header:has(.routes) { --wide:min(96%,85rem); --narrow:min(var(--wide),max(75rem,84%)) }
+/* Leave room for the additional admin route at the end of the scroll. */
+header:has(.routes a:nth-child(5)) { --narrow:min(var(--wide),max(81rem,84%)) }
+header:has(#menu) { container: topbar / inline-size }
+header nav { width:100%; padding:.62rem .95rem .62rem 1.35rem; gap:.8rem }
+header .guest { gap:.6rem }
+header .guest a,.logout { min-height:40px; padding:.48rem 1rem; border-radius:2rem; border:1.5px solid var(--forest); font-weight:660; box-shadow:0 2px 0 var(--forest); transition:translate .21s ease-out,box-shadow .21s ease-out,background .21s ease-out,color .21s ease-out }
+header .guest .button { --fill:var(--sun); color:var(--forest) }
+header .guest .button:hover { --fill:#ffe29c; color:var(--forest) }
+header .guest .signin { color:var(--ink); background:var(--surface); border-color:var(--ink); box-shadow:0 2px 0 var(--ink) }
+header .guest .signin:is(:hover,[aria-current]) { background:var(--leaf); color:var(--on-leaf) }
+header .guest a:hover { translate:0 -2px }
+header .guest a:active { translate:0 1px; box-shadow:none }
+header .guest a svg,header .logout svg { transition:transform .24s ease-out }
+header .guest a:hover svg,header .logout:hover svg { transform:translateX(2px) }
+header .logout { --fill:color-mix(in srgb,var(--error) 9%,var(--surface)); color:var(--error); border-color:var(--error); box-shadow:0 2px 0 var(--error) }
+header .logout:hover,.danger:hover { --fill:#ac3039; color:#fff; box-shadow:0 3px 0 #672026 }
+header .logout:active { translate:0 1px; box-shadow:none }
+.storybook header { position:fixed; margin:0; left:50%; transform:translateX(-50%); background:color-mix(in srgb,var(--surface) 90%,transparent) }
+.storybook header nav { padding-block:calc(.62rem - .25rem * var(--fold)) }
+html { scroll-padding-top:7rem }
+.storybook main { width:100%; padding:0 }
+.storybook .note { margin:8rem auto 0; width:90% }
+.storybook #beranda { scroll-margin-top:0 }
+@media(max-width:1380px) {
+    #access span { display:none }
+    #access { padding:.6rem }
+    .routes a { padding-inline:.62rem }
+}
+@media(max-width:1170px) {
+    body:not(.storybook) header:has(.routes) { border-radius:1.6rem; margin-top:.75rem; top:.6rem }
+    header:has(.routes) nav { padding:.55rem .8rem; gap:.5rem }
+    body:not(.storybook) .routes { order:4; width:100%; justify-content:space-between }
+    body:not(.storybook) .routes a { flex:1 }
+    header nav { gap:.65rem }
+}
+/* Keep the landing bar above the landscape, even with five admin links. */
+@container topbar (max-width:70rem) {
+    nav #menu { display:inline-flex; padding:0; width:40px; border-radius:50%; flex:none }
+    nav .dock {
+        display:none; position:absolute; inset:calc(100% + .6rem) 0 auto auto; width:min(100%,21rem);
+        max-height:calc(100dvh - 6rem); overflow:auto; background:var(--surface);
+        border:1px solid var(--edge); border-radius:1.5rem; padding:.6rem; gap:.25rem;
+        box-shadow:var(--lift); transform-origin:95% top; animation:unfold .22s ease-out
+    }
+    nav:has(#menu[aria-expanded=true]) .dock { display:grid; grid-template-columns:1fr }
+    nav .dock a { justify-content:start; flex-direction:row; gap:.7rem; padding:.7rem 1rem; font-size:.95rem; animation:enter .2s ease-out both }
+    .dock a:nth-child(2) { animation-delay:50ms }
+    .dock a:nth-child(n+3) { animation-delay:100ms }
+    .dock::before { background:var(--wash); box-shadow:none }
+}
+@media(max-width:1050px) {
+    header { top:calc(.75rem - .35rem * var(--fold)); margin-top:.75rem }
+    header nav { padding:.55rem .7rem .55rem 1rem }
+}
+@media(max-width:780px) {
+    #theme-dock { display:none }
+    .routes { border-radius:1.2rem; gap:0 }
+    body:not(.storybook) .routes a { flex-direction:column; padding:.45rem .12rem; font-size:clamp(.66rem,2.7vw,.8rem); gap:.25rem; flex-basis:auto; border-radius:1rem }
+    .routes::before { border-radius:1rem }
+}
+@media(min-width:761px) {
+    #tour .menu-signup { display:none }
+}
+@media(max-width:760px) {
+    header nav,header:has(.routes) nav { padding:.42rem .55rem .42rem .75rem; gap:.35rem }
+    body:not(.storybook) header:has(.routes) { width:96%; position:relative; top:0; margin-top:.6rem }
+    header .guest .signin { font-size:.8rem; min-height:36px; padding:.35rem .65rem }
+    .signin svg { display:none }
+    header .logout span { display:none }
+    header .logout { width:39px; padding:.4rem }
+    html:has(body:not(.storybook) .routes) { scroll-padding-top:1rem }
+    header .guest { margin:0; gap:0 }
+    header .guest .button { display:none }
+    header .guest a { padding:.3rem .5rem }
+    .brand { font-size:clamp(.94rem,4.25vw,1.25rem); gap:.35rem }
+    header nav .brand img { width:1.8rem }
+    header nav .quiet { padding:.45rem .7rem }
+}
+@media(max-width:360px) {
+    header nav,header:has(.routes) nav { gap:.2rem; padding-inline:.4rem }
+    header nav .brand img { width:1.5rem }
+    header .guest .signin { padding-inline:.4rem }
+    header #quick,header #access,header .logout,header nav #menu { width:34px; min-height:36px; padding:.3rem }
+}
+:root:not([data-size="100"]) #theme-dock { display:none }
+:root:not([data-size="100"]) body:not(.storybook) .routes { width:100%; order:4; justify-content:space-evenly }
+@media(max-width:480px) {
+    :root:not([data-size="100"]) .brand { font-size:1rem }
+    :root:not([data-size="100"]) .brand img { width:1.32rem }
+    :root:not([data-size="100"]) body:not(.storybook) .routes { display:grid; grid-template-columns:repeat(auto-fit,minmax(4.9rem,1fr)) }
+}
+
+@media(max-width:430px) {
+    :root:not([data-size="100"]) nav :is(#menu,#quick,#access,.logout) { width:32px; padding:.3rem }
+    :root:not([data-size="100"]) nav:has(.routes) .brand,
+    :root:not([data-size="100"]) nav:has(.guest) .brand { font-size:.78rem; gap:.18rem }
+    :root:not([data-size="100"]) nav .brand img { width:1.05rem }
+    :root:not([data-size="100"]) header nav:has(#menu) { padding-inline:.35rem; gap:2px }
+    :root:not([data-size="100"]) .guest a { padding-inline:.1rem; font-size:.72rem }
+}

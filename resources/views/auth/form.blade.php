@@ -1,8 +1,10 @@
 @extends('layouts.base')
 @section('body', 'orchard account')
+@section('account-motion', 'on')
 @section('title', $title)
 @section('content')
-<section class="panel compact">
+<div @class(['account-book', 'reverse'=>in_array($mode, ['register','forgot','reset'])])>
+<section class="compact">
     <p class="eyebrow">Akun Intercropping</p>
     <h1>{{ $title }}</h1>
     @if($mode === 'verify')
@@ -28,7 +30,7 @@
             @endif
             @if($mode === 'login')
                 <div class="row">
-                    <label><input type="checkbox" name="remember"> Ingat saya</label>
+                    <label class="remember"><input type="checkbox" name="remember"> Ingat saya</label>
                     <a href="/forgot-password">Lupa kata sandi?</a>
                 </div>
             @endif
@@ -38,4 +40,22 @@
     @if($mode === 'login')<p class="foot">Belum punya akun? <a href="/register">Daftar</a></p>
     @elseif(in_array($mode, ['register','forgot','reset']))<p class="foot"><a href="/login">Kembali ke halaman masuk</a></p>@endif
 </section>
+<aside class="orchard-view">
+    <div>
+        <x-icon name="leaf" />
+        @if($mode === 'login')
+            <h2>Baru di sini?</h2>
+            <p>Buat akun untuk mengikuti perubahan di kebun Anda.</p>
+            <a class="button" href="/register">Daftar</a>
+        @elseif(in_array($mode, ['register','forgot','reset']))
+            <h2>Selamat datang kembali.</h2>
+            <p>Sudah punya akun? Lanjutkan pemantauan kebun Anda.</p>
+            <a class="button" href="/login">Masuk</a>
+        @else
+            <h2>Kabar dari kebun.</h2>
+            <p>Ikuti perubahan di tiap petak, dari cahaya pagi hingga penyiraman terakhir.</p>
+        @endif
+    </div>
+</aside>
+</div>
 @endsection

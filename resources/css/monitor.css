@@ -1,0 +1,73 @@
+#chart-mode { flex:none; flex-wrap:nowrap; max-width:100%; white-space:nowrap }
+#chart-mode label { flex:1 0 auto }
+.trend-controls { max-width:100% }
+@media(min-width:781px) { .trend-controls { flex:none; align-items:center } }
+#metric { flex-shrink:0; width:14.5rem; max-width:100%; min-height:48px }
+@media(max-width:780px) {
+    #metric { width:100% }
+    .trend-controls,.trend-controls #chart-mode { width:100% }
+}
+.page-size span { min-width:2.85rem }
+#filters .page-size label span { min-height:46px; padding-inline:.55rem }
+#filters .page-size { max-width:17rem }
+.plots { flex:1 }
+.plots label { min-width:min(6.5rem,100%); overflow-wrap:anywhere }
+.plots label span { min-height:46px; line-height:1.2; text-align:center }
+.plots small { display:block; font-size:.75rem }
+#choices { padding:.4rem; margin-top:.35rem; border-radius:1.2rem; box-shadow:var(--lift); z-index:5; animation:unfold .23s ease-out }
+#choices li { border-radius:.85rem }
+.picker select { max-width:min(60vw,22rem) }
+.metrics article { transition:box-shadow .25s ease-out,translate .25s ease-out }
+.metrics article:hover { translate:0 -3px }
+[data-contrast] .metrics article { border-color:var(--line) }
+[data-page=dashboard] .metrics article { overflow:hidden; padding-bottom:0 }
+[data-page=dashboard] article:has(#relay-note) { display:block; padding-bottom:.85rem }
+[data-page=dashboard] :is(#relay-note,article:has(#relay-note) h2,article:has(#relay-note) h2 svg) { color:inherit }
+[data-page=dashboard] #relay-note { margin-left:0 }
+#relay-note { display:block; margin-top:.25rem }
+
+.trace { display:block; height:1.65rem; margin-top:.7rem; width:100%; color:var(--accent,var(--leaf)) }
+[data-theme=dark] .trace { color:color-mix(in srgb,var(--accent,var(--leaf)),white 44%) }
+.trace path:first-child { fill:currentColor; opacity:.095 }
+.trace path:last-child { stroke:currentColor; stroke-width:1.8; fill:none; vector-effect:non-scaling-stroke }
+[data-page=dashboard] .metrics article { min-height:9.6rem }
+#feedback[data-state=warn] { color:var(--warn) }
+#download[data-pending]::after { content:''; display:block; margin-top:.5rem; width:90%; height:.3rem; border-radius:1rem; background:var(--leaf); animation:progress 16s cubic-bezier(.05,.65,.24,1) both }
+@keyframes progress { from { width:2% } }
+.table-wrap { border-radius:1.15rem; scrollbar-color:var(--edge) var(--wash) }
+.table-wrap :is(td,th):first-child { position:sticky; left:0; box-shadow:4px 0 8px #13251609 }
+.table-wrap th:first-child { z-index:2 }
+.table-wrap td:first-child { background:inherit }
+.table-wrap tbody tr:nth-child(odd):not(:hover) { background:var(--surface) }
+.table-wrap th { z-index:1 }
+.table-wrap td:last-child { color:var(--leaf); font-weight:700 }
+@media(max-width:1050px) {
+    #filters { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:600px) {
+    #filters .page-size,#filters label:has([name=date]) { grid-column:1/-1; max-width:none }
+    .picker:has(.plots,.lookup) { flex-wrap:wrap }
+    .picker :is(.plots,.lookup) { min-width:100% }
+    .picker .plots label { flex:1 1 6.8rem; min-width:0; width:auto }
+    .picker button { flex:1 }
+    .plots small { width:100% }
+    .picker .plots label > span { padding-inline:.3rem; text-wrap:balance }
+    .picker select { max-width:100%; width:100% }
+    .picker label { flex:1 1 10rem }
+    .table-wrap :is(td,th) { font-size:.8rem; padding:.8rem .58rem }
+    .table-wrap td:first-child { position:static; box-shadow:none }
+    .table-wrap th:first-child { left:auto }
+}
+@media(max-width:360px) {
+    .metrics h2 { font-size:.8rem; gap:.25rem }
+    .metrics h2 svg { width:1.5rem; height:1.5rem; padding:.18rem }
+    .metrics article { padding-inline:.6rem }
+}
+@media(max-width:380px) {
+    #filters { grid-template-columns:1fr }
+    .picker { flex-wrap:wrap }
+    .page-size span { min-width:0 }
+}
+@media(max-width:520px) {
+    :root:not([data-size="100"]) .metrics { grid-template-columns:1fr }
+}

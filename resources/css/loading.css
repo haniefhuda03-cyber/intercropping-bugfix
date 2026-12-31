@@ -1,0 +1,35 @@
+/* The loading state lives inside the actual cards, plot and table. */
+#results[inert] { --bar:color-mix(in srgb,var(--edge) 22%,var(--surface)) }
+#results[inert] :is(.metrics strong,#relay-note,#measured,#scope,#range,#pages,.trace),#results[inert] td::before {
+    display:block; color:transparent; background:var(--bar); border-radius:.45rem; max-width:100%;
+    animation:breathe 1.1s ease-in-out infinite alternate
+}
+#results[inert] .metrics strong small,#results[inert] .trace path { visibility:hidden }
+#results[inert] .metrics strong { width:3.2em; white-space:nowrap; min-height:1.2em }
+#results[inert] #relay-note { width:9em; min-height:1.5em }
+#results[inert] :is(#scope,#range,#measured,#pages) { min-height:1.5em }
+#results[inert] #scope { width:min(29rem,100%) }
+#results[inert] #range { width:min(17rem,100%) }
+#results[inert] #measured { width:min(23rem,100%) }
+#results[inert] #pages { width:8rem }
+#results[inert] #plots:empty::before {
+    content:''; border-left:2px solid var(--bar); border-bottom:2px solid var(--bar);
+    background:repeating-linear-gradient(var(--bar) 0 1px,transparent 1px 20%);
+    margin-inline:1.7rem .5rem
+}
+#results[inert] td::before { content:''; width:3em; height:1.5em; margin-left:auto }
+#results[inert] td:first-child::before { width:10em; margin-left:0 }
+[data-page=statussiram] #results[inert] .metrics strong { width:1.8em }
+@media(max-width:780px) {
+    #results[inert] #pages { width:100%; background:linear-gradient(var(--bar) 0 0) center/8rem 100% no-repeat }
+}
+@media(max-width:600px) {
+    #results[inert] #scope { width:100%; min-height:3em }
+    #results[inert] .export > div:first-child { width:100% }
+    #monitor:not([data-page=tabelhistori]) #feedback { min-height:3em }
+}
+@media(max-width:365px) {
+    #monitor:not([data-page=tabelhistori]) #feedback { min-height:4.5em }
+    #results[inert] :is(#range,#measured) { min-height:3em }
+}
+@keyframes breathe { to { opacity:.45 } }

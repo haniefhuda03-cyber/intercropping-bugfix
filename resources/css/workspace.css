@@ -1,0 +1,88 @@
+/* The same skyline, paper edge and button colours run through every application view. */
+body:not(.storybook) {
+    --edge-ink:#254535; --paper-shadow:2px 3px 0 var(--edge-ink);
+    --horizon:url('/image/lembah.webp'); --haze:#c6e6fa;
+    position:relative; isolation:isolate; display:flow-root; background:var(--bg)
+}
+[data-theme=dark] body:not(.storybook) {
+    --edge-ink:#72988b; --paper-shadow:2px 3px 0 #05110e;
+    --horizon:url('/image/rembulan.webp'); --haze:#021d2c
+}
+body:not(.storybook)::before {
+    content:''; position:absolute; z-index:-1; inset:0 0 auto; height:clamp(27rem,36vw,37rem);
+    background:linear-gradient(180deg,transparent 56%,var(--bg)),radial-gradient(ellipse at 35% 28%,var(--haze),transparent 60%),var(--horizon) center 56%/cover
+}
+body.account::before { height:100%; background:linear-gradient(var(--haze),transparent 63%,var(--bg)),var(--horizon) center/cover }
+[data-contrast] body:not(.storybook)::before { display:none }
+body:not(.storybook) main { padding-block:clamp(1.9rem,3vw,3rem) 4rem }
+body:not(.storybook) .panel,.note,.account-book,.garden-title .picker {
+    border:1.5px solid var(--edge-ink); box-shadow:var(--paper-shadow); background-color:var(--surface)
+}
+body:not(.storybook) .panel { border-radius:1.4rem }
+body:not(.storybook) :is(.grid-cards,.history,.irrigation,.trends) h2,body:not(.storybook) main > section.panel > h2 {
+    display:flex; align-items:center; gap:.55rem; font:560 clamp(1.35rem,2vw,1.75rem)/1.18 var(--serif); letter-spacing:-.04em
+}
+body:not(.storybook) main :is(button:not(.quiet,.danger,.reveal-key),a.button:not(.quiet)) {
+    --fill:var(--sun); border:1.5px solid var(--forest); color:var(--forest); box-shadow:0 2.5px 0 var(--forest)
+}
+body:not(.storybook) main :is(button:not(.quiet,.danger,.reveal-key),a.button:not(.quiet)):hover {
+    --fill:#ffdd8a; box-shadow:0 4px 0 var(--forest)
+}
+body:not(.storybook) main :is(.button.quiet,button.quiet:not(.reveal-key)) { border:1px solid var(--edge-ink) }
+body:not(.storybook) main .danger { border:1px solid #661c25; box-shadow:0 2px 0 #661c25 }
+body:not(.storybook) main .danger:hover { --fill:#87212c; box-shadow:0 4px 0 #661c25 }
+body:not(.storybook) main :is(.button,button):active { translate:0 1px }
+body:not(.storybook) .grid-cards .stack > button { margin-top:auto; align-self:start; padding-inline:1.6rem }
+body:not(.storybook) .stack h2 svg,.trends h2 svg { color:var(--leaf); width:1.65rem; height:1.65rem; flex:none }
+body:not(.storybook) .item:last-child { border:0; padding-bottom:0 }
+.item.audit { font-size:.88rem; line-height:1.65 }
+.garden-title { padding:1rem 0; margin-bottom:.4rem; align-items:center; gap:1rem }
+.garden-title h1 { font-size:clamp(2.1rem,4vw,3.7rem); font-weight:540; text-wrap:balance; line-height:1.06 }
+.garden-title .eyebrow,.compact .eyebrow {
+    display:flex; align-items:center; gap:.5rem; font-size:.71rem; font-weight:680;
+    letter-spacing:.13em; width:fit-content; margin-bottom:.8rem; color:var(--ink)
+}
+.garden-title .eyebrow::before,.compact .eyebrow::before {
+    content:''; display:inline-block; width:.85rem; height:.85rem; border:1px solid var(--forest);
+    border-radius:100% 0 100% 0; background:var(--sun)
+}
+.compact .eyebrow { margin-inline:auto }
+.garden-title .picker { padding:.9rem; border-radius:1.55rem }
+.garden-title legend { padding-left:.5rem }
+.garden-title .plots label { background:var(--wash) }
+.notice { background:var(--surface); border-radius:1.4rem; width:fit-content; padding:.48rem 1rem; border:1px solid var(--edge-ink); color:var(--ink); margin:1.25rem 0 }
+.metrics article.panel { background:linear-gradient(135deg,var(--surface) 45%,color-mix(in srgb,var(--surface),var(--accent,var(--leaf)) 14%)) }
+.metrics article h2 { font-weight:620; color:var(--ink) }
+.metrics strong { font-weight:700; letter-spacing:-.055em }
+.metrics article.panel:hover { box-shadow:3px 5px 0 var(--edge-ink) }
+.metrics article:has(#relay-note) { position:relative; isolation:isolate; overflow:hidden }
+[data-page=dashboard] .metrics article.panel:has(#relay-note) { background:var(--forest); color:#fffdf1 }
+[data-page=dashboard] .metrics article:has(#relay-note) h2 svg { color:var(--sun) }
+[data-page=dashboard] .metrics article:has(#relay-note)::after {
+    content:''; position:absolute; z-index:-1; inset:28% -7% -28% 28%; opacity:.22; rotate:-12deg;
+    background:repeating-radial-gradient(ellipse at 100% 120%,transparent 0 11px,#e6fbb3 12px 13px,transparent 14px 20px)
+}
+[data-page=statussiram] .metrics article { padding:1.6rem }
+[data-page=statussiram] .metrics article::after { content:''; position:absolute; inset:0; z-index:-1; background:var(--horizon) right 75%/cover; mask-image:linear-gradient(90deg,transparent 20%,black 85%) }
+[data-page=statussiram] #relay-note { margin-left:.7rem; background:var(--surface); border-radius:2rem; padding:.3rem .65rem }
+[data-page=statussiram] #m-relay { font-size:2.8rem }
+.table-wrap th { color:var(--ink); background:var(--wash); border-bottom-color:var(--edge-ink) }
+.table-wrap tr:hover { background:color-mix(in srgb,var(--surface) 68%,var(--sun)) }
+.table-wrap td:last-child { color:var(--leaf) }
+@media(max-width:1100px) {
+    body:not(.storybook,.account)::before { background-position:center,center,center 25%; height:35rem }
+    .garden-title { padding-block:.3rem }
+}
+@media(max-width:780px) {
+    body:not(.storybook) main { padding-top:1.35rem }
+    .garden-title .picker { padding:.75rem; border-radius:1.35rem }
+    .garden-title .eyebrow { font-size:.65rem; margin-bottom:.5rem }
+    .notice { padding:.55rem .85rem; font-size:.82rem; margin-block:1rem }
+    .garden-title h1 { font-size:clamp(1.95rem,7.6vw,2.6rem) }
+    [data-page=statussiram] .metrics article::after { opacity:.5; mask-image:linear-gradient(90deg,transparent 35%,black) }
+    [data-page=statussiram] #relay-note { margin-left:0 }
+}
+@media(max-width:480px) {
+    body:not(.storybook) .panel { border-radius:1.1rem }
+    .grid-cards .stack > button { width:100% }
+}

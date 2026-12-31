@@ -1,0 +1,31 @@
+footer { background:#142e22; color:var(--cream); overflow:hidden }
+footer :is(a:not(.button),h2) { color:inherit; text-decoration:none }
+footer a:not(.button):hover { color:#ffdb85; text-decoration:underline }
+.site-links,.credits { width:min(90%,75rem); margin:auto; display:grid; gap:2rem; text-align:left }
+.site-links { grid-template-columns:2fr 1fr 1fr auto; padding:3rem 0; font-size:.93rem }
+.site-links nav,.site-links > div { display:flex; flex-direction:column; align-items:start; gap:.7rem }
+.site-links .brand { display:inline-flex; align-items:center; gap:.55rem }
+.site-links .brand img { background:var(--cream); border-radius:50%; padding:2px }
+.site-links .about p { line-height:1.7; max-width:34ch; color:#d2decf }
+.site-links h2 { color:#ffdb85; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; margin:.35rem 0 .65rem }
+.site-links .contacts { flex-direction:row; gap:.6rem }
+.contacts a {
+    display:grid; place-items:center; width:46px; aspect-ratio:1; border-radius:.85rem;
+    border:1px solid #f6f0df80; background:#fff1; transition:translate .2s ease-out,background .2s ease-out,color .2s ease-out
+}
+.contacts a:nth-child(2) svg { stroke-width:3.5 }
+footer .contacts a:is(:hover,:focus-visible) { background:var(--sun); color:var(--forest); translate:0 -2px }
+.contacts a:active { scale:.96 }
+.credits .creator { display:inline-block; color:#ffdb85; font-weight:600 }
+.credits { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.75rem; border-top:1px solid #f6f0df40; padding:1.4rem 0; font-size:.85rem }
+@media(max-width:880px) {
+    .site-links { grid-template-columns:repeat(3,1fr) }
+    .site-links .about { grid-column:1/-1 }
+    .site-links .about p { max-width:50ch }
+}
+@media(max-width:620px) {
+    .site-links { grid-template-columns:1fr 1fr; gap:1.6rem .7rem; padding:2rem 0 }
+    .site-links > div:last-child { grid-column:1/-1; flex-direction:row; align-items:center; flex-wrap:wrap }
+    .site-links h2 { margin:.25rem 0 }
+    .credits { line-height:1.75 }
+}

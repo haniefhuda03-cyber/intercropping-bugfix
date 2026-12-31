@@ -1,0 +1,62 @@
+.account main { max-width:66rem; padding-block:clamp(1.5rem,5vh,4rem) }
+.account-book { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:.68rem; border-radius:2.2rem; min-height:clamp(42.25rem,74vh,44rem); isolation:isolate }
+.account .note { margin-top:0 }
+.compact { margin:auto; width:100%; padding:clamp(1.25rem,4vw,4rem); overflow-wrap:anywhere }
+.compact .eyebrow,.compact h1 { text-align:center }
+.compact h1 { font-size:clamp(2rem,3.5vw,3.1rem) }
+.compact input[name]:not([type=checkbox]) { border-radius:.9rem; background:color-mix(in srgb,var(--wash) 45%,var(--surface)); padding-left:1rem; min-height:50px; border-color:var(--line) }
+.compact .password-entry .reveal-key { bottom:3px; right:5px }
+.compact .row { align-items:center; font-size:.88rem; gap:.4rem }
+.remember { display:inline-flex; align-items:center; gap:.52rem; min-height:36px; cursor:pointer }
+.remember input { background:var(--surface); transition:background .2s ease-out }
+.compact form > button { min-height:48px; width:min(100%,16rem); margin:.4rem auto 0 }
+.orchard-view { display:grid; position:relative; place-items:center; text-align:center; overflow:hidden; background:linear-gradient(#092e2622,#092e26a6 38%,#0e261ea8 65%,#092e2614),var(--vista) 80% center/cover; border-radius:1.65rem; padding:clamp(1rem,3vw,3rem); color:#fffef4 }
+.orchard-view h2 { font:540 clamp(2rem,3.2vw,3.2rem)/1.06 var(--serif); margin:1rem auto }
+.orchard-view p { max-width:30ch; margin:auto; text-wrap:balance; font-size:.98rem; line-height:1.6 }
+.orchard-view svg { width:32px; height:32px; margin:auto }
+.orchard-view .button { margin-top:1.5rem; min-width:10rem }
+.account-book.reverse .orchard-view { order:-1 }
+@media(min-width:761px) {
+    .account-book:has(.orchard-view a) .foot { display:none }
+    .account-book.reverse .compact { padding-block:1.3rem }
+    .account-book.reverse form { gap:.8rem }
+}
+@media(max-width:760px) {
+    .account-book { grid-template-columns:1fr; margin:0 auto; max-width:30rem; min-height:0; border-radius:1.6rem; padding:.6rem }
+    .compact { padding:1.25rem .75rem }
+    .orchard-view { order:-1; height:8.2rem; border-radius:1.2rem; background:var(--vista) right 57%/cover }
+    .orchard-view div { display:none }
+}
+/* Browser-owned page transitions keep redirects, form posts and history native. */
+@media(prefers-reduced-motion:no-preference) {
+    :root:not([data-still]) .account-book { view-transition-name:book }
+    :root:not([data-still]) .compact { view-transition-name:form-left }
+    :root:not([data-still]) .reverse .compact { view-transition-name:form-right }
+    :root:not([data-still]) .orchard-view { view-transition-name:orchard }
+    ::view-transition-group(book),::view-transition-group(orchard) {
+        animation-duration:.6s; animation-timing-function:cubic-bezier(.42,0,.16,1)
+    }
+    ::view-transition-group(orchard) { z-index:2 }
+    ::view-transition-old(orchard),::view-transition-new(orchard) { height:100%; object-fit:cover; border-radius:1.65rem }
+    ::view-transition-old(orchard) { animation:none }
+    ::view-transition-new(orchard) { animation:replace-copy .32s .1s ease-out both; mix-blend-mode:normal }
+    ::view-transition-group(form-left) { --slide:1.65rem }
+    ::view-transition-group(form-right) { --slide:-1.65rem }
+    ::view-transition-old(form-left),::view-transition-old(form-right) { animation:slide-fields .26s ease-in reverse both }
+    ::view-transition-new(form-left),::view-transition-new(form-right) { animation:slide-fields .39s .18s ease-out both }
+    @keyframes replace-copy { from { opacity:0 } }
+    @keyframes slide-fields { from { opacity:0; translate:var(--slide,1rem) 0 } }
+    @media(max-width:760px) {
+        ::view-transition-group(orchard),::view-transition-group(book) { animation-duration:.38s }
+        ::view-transition-old(orchard),::view-transition-new(orchard) { border-radius:1.2rem }
+        ::view-transition-new(form-left),::view-transition-new(form-right) { animation-duration:.32s; animation-delay:.1s }
+    }
+    @supports not (view-transition-name:orchard) {
+        :root:not([data-still]) .compact { animation:slide-fields .3s ease-out }
+    }
+    .compact form[aria-busy=true] > button::after {
+        content:''; width:1em; height:1em; border:2px solid; border-right-color:transparent;
+        border-radius:50%; animation:submit-spin .7s linear infinite
+    }
+    @keyframes submit-spin { to { rotate:1turn } }
+}

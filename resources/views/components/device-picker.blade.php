@@ -10,6 +10,16 @@
             <ul id="choices" role="listbox" aria-label="Hasil pencarian" hidden></ul>
             <span id="hint" role="status"></span>
         </div>
+    @elseif($devices->count() >= 2 && $devices->count() <= 5 && $devices->every(fn ($d) => mb_strlen($d->name) <= 24))
+        <fieldset class="segments plots">
+            <legend>Perangkat</legend>
+            @foreach($devices as $device)
+                <label>
+                    <input type="radio" name="device_id" value="{{ $device->id }}" @checked($device->is($active))>
+                    <span>{{ $device->name }} <small>{{ $device->code }}</small></span>
+                </label>
+            @endforeach
+        </fieldset>
     @else
         <label>Perangkat
             <select name="device_id">

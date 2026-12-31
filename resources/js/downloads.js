@@ -14,6 +14,7 @@ export function cancelDownload() {
     setDownloads(null);
     download?.abort();
     download = null;
+    status.removeAttribute('data-pending');
     status.textContent = '';
 }
 
@@ -29,6 +30,7 @@ async function save(e, refresh, params) {
     const url = link.href;
     const controller = download = new AbortController();
     setDownloads(null);
+    status.setAttribute('data-pending', '');
     status.textContent = 'Menyiapkan berkas…';
     try {
         const response = await fetch(url, {
@@ -54,6 +56,7 @@ async function save(e, refresh, params) {
         if (!controller.signal.aborted) status.textContent = 'Unduhan gagal. Coba lagi.';
     } finally {
         if (download === controller) {
+            status.removeAttribute('data-pending');
             download = null;
             setDownloads(params);
         }

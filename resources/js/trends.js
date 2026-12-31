@@ -26,7 +26,7 @@ export function setupTrends({ fields, heading, timestamp, value }) {
         }
     }
 
-    function draw() {
+    function draw({ previous } = {}) {
         const compare = mode.querySelector(':checked').value === 'compare';
         metric.hidden = compare;
         choices.hidden = !compare;
@@ -40,6 +40,9 @@ export function setupTrends({ fields, heading, timestamp, value }) {
         const times = recent.map(row => timestamp(row).split(' ').at(-1));
         trim(keys.length);
         keys.forEach((key, index) => {
+            // Polls can change device health without changing the plotted samples.
+            if (charts[index] && previous?.length === recent.length && recent.every((row, i) =>
+                row.received_at === previous[i].received_at && row[key] === previous[i][key])) return;
             if (!plots.children[index]) plots.append(template.content.cloneNode(true));
             const figure = plots.children[index];
             const canvas = figure.querySelector('canvas');
@@ -75,13 +78,17 @@ export function setupTrends({ fields, heading, timestamp, value }) {
     }
 
     metric.onchange = mode.onchange = choices.onchange = draw;
-    new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+    new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme','data-contrast','data-size'] });
     return {
         async update(rows) {
+            const previous = recent;
             recent = rows.slice().reverse();
             if (!recent.length) return trim(0);
-            Chart ??= (await import('chart.js/auto')).default;
-            draw();
+            if (!Chart) {
+                Chart = (await import('chart.js/auto')).default;
+                Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+            }
+            draw({ previous });
         },
     };
 }

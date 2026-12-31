@@ -29,15 +29,20 @@ const params = new URLSearchParams({ device_id: id });
 let current = 1, last = 1, timer, request, retries = 0, trends, readings = [];
 const monitor = el('#monitor');
 const filters = el('#filters');
+const results = el('#results');
 
 const feedback = el('#feedback');
 const announcement = el('#announcement');
 const headers = { Accept: 'application/json', 'X-Monitor-Context': monitor.dataset.context };
 let displayedQuery;
 
+function setText(node, value) {
+    if (node.textContent !== value) node.textContent = value;
+}
+
 function inform(message, spoken = message) {
-    feedback.textContent = message;
-    if (announcement.textContent !== spoken) announcement.textContent = spoken;
+    setText(feedback, message);
+    setText(announcement, spoken);
 }
 
 async function stillAllowed(controller) {
@@ -86,14 +91,44 @@ function renderTable(result) {
     return rows.length ? result.from + '–' + result.to + ' dari ' + count + ' bacaan' : 'Tidak ada bacaan untuk filter ini.';
 }
 
+// Reuse the actual grid, controls and table. Background updates keep their last reading.
+function showPending() {
+    results.inert = true;
+    results.hidden = false;
+    if (!history) return;
+    const row = document.createElement('tr');
+    const columns = el('#headers').cells.length;
+    for (let i = 0; i < columns; i++) row.insertCell();
+    const count = Number(params.get('per_page') || 30);
+    el('tbody').replaceChildren(...Array.from({length: count}, () => row.cloneNode(true)));
+}
+
 function clearReadings() {
     lock();
     readings = [];
     trends?.update([]);
+    document.querySelectorAll('.trace path').forEach(path => path.removeAttribute('d'));
     displayedQuery = null;
     el('tbody')?.replaceChildren();
-    document.querySelectorAll('#metrics strong, #pages, #scope, #measured, #range').forEach(node => node.textContent = '');
-    el('#results').hidden = true;
+    document.querySelectorAll('#metrics strong, #relay-note, #pages, #scope, #measured, #range').forEach(node => node.textContent = '');
+    results.hidden = true;
+}
+
+// Draw the same readings as the main plot, oldest first. Never interpolate missing samples.
+function trace(key) {
+    const values = readings.map(row => row[key]).reverse();
+    const path = el('#trace-' + key);
+    const fill = path.previousElementSibling;
+    if (values.length < 2 || !values.every(Number.isFinite)) {
+        fill.removeAttribute('d');
+        return path.removeAttribute('d');
+    }
+    const min = Math.min(...values), range = Math.max(...values) - min;
+    const points = values.map((n,i) => [100*i/(values.length-1), range ? 18-16*(n-min)/range : 10]);
+    const line = 'M' + points.join(' L');
+    if (path.getAttribute('d') === line) return;
+    path.setAttribute('d',line);
+    fill.setAttribute('d',line+' L100,20 L0,20 Z');
 }
 
 function renderLatest(result) {
@@ -106,17 +141,21 @@ function renderLatest(result) {
     const reliable = online && !result.stale && result.measurement_status === 'fresh';
     feedback.dataset.state = reliable ? 'ok' : 'warn';
     if (!row) return inform(health + ' · Belum ada data.');
-    el('#relay-note').textContent = reliable ? 'Laporan terakhir' : 'Belum terkonfirmasi';
+    setText(el('#relay-note'), reliable ? 'Laporan terakhir' : 'Belum terkonfirmasi');
     for (const key of [...fields, 'relay']) {
         const target = el('#m-' + key);
         if (!target) continue;
-        target.textContent = key === 'relay' ? relay(row) : value(row,key);
-        if (labels[key]?.[1]) target.append(text('small', ' ' + labels[key][1]));
+        const reading = key === 'relay' ? relay(row) : value(row,key);
+        if (!target.firstChild) {
+            target.append(reading);
+            if (labels[key]?.[1]) target.append(text('small', ' ' + labels[key][1]));
+        } else setText(target.firstChild, reading);
+        if (key !== 'relay') trace(key);
     }
-    el('#measured').textContent = row.measured_at
+    setText(el('#measured'), row.measured_at
         ? 'Waktu ukur perangkat · ' + format.format(new Date(row.measured_at)) + ' WIB'
-        : 'Waktu ukur perangkat tidak tersedia.';
-    if (el('#range')) el('#range').textContent = readings.length + ' bacaan terakhir · Waktu terima (WIB)';
+        : 'Waktu ukur perangkat tidak tersedia.');
+    if (trends) setText(el('#range'), readings.length + ' bacaan terakhir · Waktu terima (WIB)');
     const age = result.age_seconds.toLocaleString('id-ID') + ' detik lalu';
     inform([health, 'Diterima ' + timestamp(row) + ' WIB', age, freshness].join(' · '),
         [health, freshness, 'Relay terakhir ' + relay(row)].join('. '));
@@ -151,6 +190,10 @@ async function refresh({accessOnly = false} = {}) {
     monitor.setAttribute('aria-busy', 'true');
     if (history) delete el('#feedback').dataset.state;
     if (history && !accessOnly) inform('Memuat data…');
+    if (!accessOnly && (!readings.length || displayedQuery !== query.toString())) {
+        if (readings.length) clearReadings();
+        showPending();
+    }
     let stop = false, temporary = true, version;
     try {
         const path = accessOnly ? '/api/mqtt/status' : history ? '/api/sensors' : '/api/sensors/latest';
@@ -173,14 +216,15 @@ async function refresh({accessOnly = false} = {}) {
             return refresh();
         }
         readings = result.data;
-        el('#loading').hidden = true;
-        el('#results').hidden = !readings.length;
+        results.hidden = !readings.length;
         if (document.activeElement === el('#retry')) feedback.focus();
         el('#retry').hidden = true;
         displayedQuery = query.toString();
         if (history) inform(renderTable(result));
         else renderLatest(result);
         if (trends) await trends.update(readings);
+        if (controller.signal.aborted) return;
+        results.inert = false;
         retries = 0;
         version = response.headers.get('X-Monitor-Version');
     } catch (error) {
@@ -188,9 +232,9 @@ async function refresh({accessOnly = false} = {}) {
         const retain = temporary && !accessOnly && readings.length && displayedQuery === query.toString()
             && await stillAllowed(controller);
         if (controller.signal.aborted) return;
+        results.inert = false;
         if (!retain) clearReadings();
         else if (!history) el('#relay-note').textContent = 'Belum terkonfirmasi';
-        el('#loading').hidden = true;
         el('#retry').hidden = false;
         el('#feedback').dataset.state = 'warn';
         inform(retain ? 'Pembaruan gagal. Bacaan terakhir · ' + timestamp(readings[0]) + ' WIB. Data mungkin sudah berubah.'
@@ -239,7 +283,7 @@ if (history) {
     for (const key of page === 'dashboard' ? [...fields, 'relay'] : ['relay']) {
         const card = document.createElement('article');
         card.className = 'panel';
-        const output = text('strong', '—');
+        const output = document.createElement('strong');
         output.id = 'm-' + key;
         card.append(text('h2', key === 'relay' ? 'Relay penyiraman' : labels[key][0]), output);
         const symbol = document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -253,6 +297,16 @@ if (history) {
             const note = document.createElement('small');
             note.id = 'relay-note';
             card.append(note);
+        } else {
+            const spark = symbol.cloneNode(false);
+            spark.setAttribute('viewBox','0 0 100 20');
+            spark.setAttribute('class','trace');
+            spark.setAttribute('preserveAspectRatio','none');
+            const line = document.createElementNS(symbol.namespaceURI,'path');
+            spark.append(line.cloneNode());
+            line.id = 'trace-' + key;
+            spark.append(line);
+            card.append(spark);
         }
         el('#metrics').append(card);
     }

@@ -1,12 +1,11 @@
 @extends('layouts.base')
 @section('title', 'Profil')
 @section('content')
-<p class="eyebrow">Pengaturan akun</p>
-<h1>Profil</h1>
+<div class="garden-title"><p class="eyebrow">Pengaturan akun</p><h1>Profil</h1></div>
 <div class="grid-cards">
     <form class="panel stack" action="/profile" method="post">
         @csrf @method('PATCH')
-        <h2>Data akun</h2>
+        <h2><x-icon name="profile" /> Data akun</h2>
         <x-field name="name" label="Nama lengkap" :value="$user->name" />
         <x-field name="username" label="Nama pengguna" :value="$user->username" auto="username" />
         <x-field name="email" label="Email" type="email" :value="$user->email" auto="email" />
@@ -16,7 +15,7 @@
     </form>
     <form class="panel stack" action="/password" method="post">
         @csrf @method('PUT')
-        <h2>Keamanan</h2>
+        <h2><x-icon name="admin" /> Keamanan</h2>
         <x-field name="current_password" label="Kata sandi saat ini" type="password" auto="current-password" />
         @include('auth.password-fields')
         <button>Ganti kata sandi</button>

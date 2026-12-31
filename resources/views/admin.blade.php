@@ -1,17 +1,16 @@
 @extends('layouts.base')
 @section('title', 'Kelola perangkat')
 @section('content')
-<p class="eyebrow">Administrasi</p>
-<h1>Kelola perangkat</h1>
+<div class="garden-title"><p class="eyebrow">Administrasi</p><h1>Kelola perangkat</h1></div>
 <div class="grid-cards">
     <form class="stack panel" method="post" action="{{ route('devices.store') }}">@csrf
-        <h2>Perangkat baru</h2>
+        <h2><x-icon name="device" /> Perangkat baru</h2>
         <x-field name="code" label="Kode MQTT" placeholder="plot-a" maxlength="48" />
         <x-field name="name" label="Nama perangkat" maxlength="100" />
         <button>Tambahkan</button>
     </form>
     <form class="stack panel" method="get">
-        <h2>Akses pengguna</h2>
+        <h2><x-icon name="profile" /> Akses pengguna</h2>
         <x-field name="username" label="Nama pengguna" :value="request('username')" />
         <button>Cari akun</button>
         @if(request('username') && !$member)<p>Akun tidak ditemukan.</p>@endif
