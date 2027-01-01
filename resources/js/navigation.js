@@ -98,6 +98,8 @@ export function startNavigation(mount) {
                 history[replace || same || post ? 'replaceState' : 'pushState']({},'',destination);
                 current = location.href;
                 document.title = doc.title;
+                document.head.querySelectorAll('[data-page-meta]').forEach(node => node.remove());
+                document.head.append(...doc.head.querySelectorAll('[data-page-meta]'));
                 document.body.className = doc.body.className;
                 renderHeader(doc.querySelector('header'));
                 main.replaceChildren(...doc.querySelector('#main').childNodes);

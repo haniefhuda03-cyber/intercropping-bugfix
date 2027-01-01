@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="/theme.js"></script>
     <title>@yield('title') · Intercropping</title>
+    @if(request()->is('/'))
+        <meta data-page-meta name="description" content="Pantau suhu, kelembapan tanah, cahaya, dan status penyiraman kebun dari sensor ESP32. Lihat grafik dan unduh riwayat pengukuran di Intercropping.">
+        <link data-page-meta rel="canonical" href="{{ url('/') }}">
+    @endif
     <link rel="icon" href="/image/kebun.svg" type="image/svg+xml">
     @vite(['resources/css/app.css', 'resources/css/storybook.css', 'resources/js/app.js'])
 </head>

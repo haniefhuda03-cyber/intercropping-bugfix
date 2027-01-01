@@ -1,0 +1,155 @@
+name: intercropping
+x-logging: &logs
+  driver: local
+  options:
+    max-size: 10m
+    max-file: "3"
+
+x-env: &app-env
+  APP_NAME: Intercropping
+  APP_ENV: production
+  APP_DEBUG: "false"
+  WEB_HOST: ${WEB_HOST:?set WEB_HOST}
+  WEB_PORT: ${WEB_PORT:-8443}
+  DB_CONNECTION: mysql
+  DB_HOST: db
+  DB_DATABASE: intercropping
+  DB_USERNAME: intercropping
+  CACHE_DRIVER: file
+  SESSION_DRIVER: file
+  SESSION_COOKIE: __Host-intercropping
+  SESSION_SECURE_COOKIE: "true"
+  QUEUE_CONNECTION: sync
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: warning
+
+x-app: &app
+  image: ${APP_IMAGE:-intercropping-app:local}
+  environment: *app-env
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs:
+    - /tmp:mode=1777,size=128m
+    - /srv/app/bootstrap/cache:uid=33,gid=33,mode=0700,size=16m
+    - /srv/app/storage/framework/views:uid=33,gid=33,mode=0700,size=32m
+  depends_on:
+    db:
+      condition: service_healthy
+  networks: [private]
+  logging: *logs
+
+services:
+  db:
+    image: mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
+    environment:
+      MYSQL_DATABASE: intercropping
+      MYSQL_ROOT_HOST: localhost
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/root_password
+      MYSQL_USER: intercropping_migrate
+      MYSQL_PASSWORD_FILE: /run/secrets/migration_password
+    secrets: [root_password, migration_password, db_password]
+    volumes:
+      - mysql:/var/lib/mysql
+      - ./docker/db-init.sh:/docker-entrypoint-initdb.d/10-runtime.sh:ro
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$(cat /run/secrets/db_password) mysql -h127.0.0.1 -uintercropping intercropping -e 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 45s
+    restart: unless-stopped
+    logging: *logs
+
+  migrate:
+    <<: *app
+    profiles: [ops]
+    command: ["migrate"]
+    environment:
+      <<: *app-env
+      DB_USERNAME: intercropping_migrate
+    secrets: [app_key, migration_password]
+
+  web:
+    <<: *app
+    build: .
+    environment:
+      <<: *app-env
+      MONITOR_LIVE_SLOTS: ${MONITOR_LIVE_SLOTS:-3}
+      MAIL_MAILER: smtp
+      MAIL_HOST: ${SMTP_HOST:?set SMTP_HOST}
+      MAIL_PORT: ${SMTP_PORT:-465}
+      MAIL_USERNAME: ${SMTP_USER:?set SMTP_USER}
+      MAIL_FROM_ADDRESS: ${SMTP_FROM:?set SMTP_FROM}
+      MAIL_FROM_NAME: Intercropping
+    secrets: [app_key, db_password, smtp_password, tls_chain, tls_key]
+    volumes:
+      - cache:/srv/app/storage/framework/cache
+      - sessions:/srv/app/storage/framework/sessions
+    networks: [private, outbound]
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8443}:8443"
+    healthcheck:
+      test: ["CMD", "php", "/opt/check.php", "web"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+  worker:
+    <<: *app
+    command: ["worker"]
+    environment:
+      <<: *app-env
+      MQTT_HOST: ${BROKER_HOST:?set BROKER_HOST}
+      MQTT_PORT: "8883"
+      MQTT_TLS: "true"
+      MQTT_PERSISTENT_SESSION: "true"
+      MQTT_USERNAME: ${BROKER_USER:?set BROKER_USER}
+      MQTT_PREFIX: ${BROKER_PREFIX:?set BROKER_PREFIX}
+      MQTT_CA_FILE: /run/secrets/mqtt_ca
+    secrets: [app_key, db_password, mqtt_password, mqtt_ca]
+    networks: [private, outbound]
+    volumes:
+      - cache:/srv/app/storage/framework/cache
+      - inbox:/srv/app/storage/app
+    healthcheck:
+      test: ["CMD", "php", "/opt/check.php", "worker"]
+      interval: 15s
+      timeout: 8s
+      retries: 3
+      start_period: 30s
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+networks:
+  private:
+    internal: true
+  outbound: {}
+volumes:
+  mysql: {}
+  cache: {}
+  sessions: {}
+  inbox: {}
+secrets:
+  app_key:
+    file: ./.deploy/app_key
+  db_password:
+    file: ./.deploy/db_password
+  migration_password:
+    file: ./.deploy/migration_password
+  root_password:
+    file: ./.deploy/root_password
+  smtp_password:
+    file: ./.deploy/smtp_password
+  mqtt_password:
+    file: ./.deploy/mqtt_password
+  mqtt_ca:
+    file: ./.deploy/mqtt_ca.pem
+  tls_chain:
+    file: ./.deploy/fullchain.pem
+  tls_key:
+    file: ./.deploy/key.pem

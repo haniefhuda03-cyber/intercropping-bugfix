@@ -2,7 +2,7 @@
 
 Pantau tujuh parameter lingkungan, bandingkan tren antarwaktu, lalu unduh histori untuk satu petak. **ESP32 mengendalikan relay secara lokal.** Web menampilkan laporan terakhir beserta waktu ukurnya. Saat data terlambat, kondisi pompa di lapangan belum dapat dipastikan.
 
-[Panduan pengguna](MANUAL_BOOK.md) · [Kontrak data dan MQTT](DOCUMENTATION.md) · [Instalasi](#instalasi-dari-checkout-bersih) · [Pemeriksaan](#pemeriksaan)
+[Panduan pengguna](MANUAL_BOOK.md) · [Kontrak data dan MQTT](DOCUMENTATION.md) · [Docker untuk VPS](docs/DEVOPS.md) · [Instalasi lokal](#instalasi-dari-checkout-bersih) · [Pemeriksaan](#pemeriksaan)
 
 <table>
 <tr><td width="78%" valign="top"><img src="docs/kebun-light.webp" alt="Ringkasan desktop dengan dua petak simulasi, tujuh kartu sensor, status relay dan grafik suhu" /></td>
@@ -87,5 +87,7 @@ php artisan route:list -v
 ~~~
 
 ## Rilis
+
+Untuk VPS, ikuti [panduan Docker dan operasional](docs/DEVOPS.md). Satu image menjalankan web, worker MQTT dan migrasi sebagai proses terpisah. MySQL hanya tersedia di jaringan privat Compose. Siapkan SMTP dan broker TLS terpisah. Paket ini tidak memerlukan folder demo dari laptop.
 
 Gunakan checkout baru dari commit yang diverifikasi. Jangan gunakan riwayat lama sebagai paket distribusi. Document root harus mengarah ke public. Atur APP_ENV=production, APP_DEBUG=false, HTTPS, SESSION_SECURE_COOKIE=true, SMTP asli dan MQTT TLS. Rotasi seluruh rahasia yang pernah terekspos sebelum rilis. Pisahkan proses web dari satu worker MQTT yang diawasi pengelola proses. Cadangkan database dan lakukan uji restore sebelum migrasi. Rollback skema saja menghilangkan metadata baru.

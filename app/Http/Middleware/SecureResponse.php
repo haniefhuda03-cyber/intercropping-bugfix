@@ -16,7 +16,12 @@ class SecureResponse
         $response = $next($request);
         $response->headers->set('Cache-Control', 'private, no-store');
         $response->headers->set('X-Content-Type-Options', 'nosniff');
-        $response->headers->set('Referrer-Policy', 'same-origin');
+        $response->headers->set('Referrer-Policy', 'no-referrer');
+        $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+        $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
+        if (! $request->is('/') || ! $response->isOk()) {
+            $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
+        }
         $response->headers->set('X-Frame-Options', 'DENY');
         if (! is_file(public_path('hot')) || app()->isProduction()) {
             $response->headers->set('Content-Security-Policy',
