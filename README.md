@@ -2,7 +2,15 @@
 
 Pantau tujuh parameter lingkungan, bandingkan tren antarwaktu, lalu unduh histori untuk satu petak. **ESP32 mengendalikan relay secara lokal.** Web menampilkan laporan terakhir beserta waktu ukurnya. Saat data terlambat, kondisi pompa di lapangan belum dapat dipastikan.
 
-[Panduan pengguna](MANUAL_BOOK.md) · [Kontrak data dan MQTT](DOCUMENTATION.md) · [Docker untuk VPS](docs/DEVOPS.md) · [Instalasi lokal](#instalasi-dari-checkout-bersih) · [Pemeriksaan](#pemeriksaan)
+**Laravel 13 · PHP 8.3 · MySQL 8.4 · MQTT TLS · ESP32 · Docker Compose**
+
+| Tujuan | Mulai di sini |
+| --- | --- |
+| Memantau kebun dan mengunduh data | [Panduan pengguna](MANUAL_BOOK.md) |
+| Menambahkan perangkat atau memberi izin | [Panduan admin](MANUAL_BOOK.md#mengelola-akses-sebagai-admin) |
+| Mengintegrasikan ESP32 dan aplikasi | [Kontrak data dan MQTT](DOCUMENTATION.md) |
+| Mengembangkan web di laptop | [Instalasi lokal](#instalasi-dari-checkout-bersih) dan [pemeriksaan](#pemeriksaan) |
+| Memasang web di VPS | [Panduan DevOps](docs/DEVOPS.md) dan [syarat sebelum produksi](docs/DEVOPS.md#6-keputusan-go-live) |
 
 <table>
 <tr><td width="78%" valign="top"><img src="docs/kebun-light.webp" alt="Ringkasan desktop dengan dua petak simulasi, tujuh kartu sensor, status relay dan grafik suhu" /></td>
@@ -29,12 +37,25 @@ Ketika sensor berfungsi normal, cahaya **di atas 1.050 lux** menyalakan relay da
 
 Pendaftaran terbuka. Setelah verifikasi email, pengguna meminta izin untuk tiap perangkat kepada admin. Gunakan **Ringkasan** untuk melihat data terkini, **Penyiraman** untuk status relay, dan **Histori** untuk menyaring data dalam WIB. Ekspor Excel memuat maksimal 2.000 hasil terbaru. CSV mencakup seluruh hasil filter.
 
+## Memilih cara instalasi
+
+Unduh kode dari repositori dengan Git. Simpan identitas commit bersama catatan rilis.
+
+~~~sh
+git clone --branch main https://github.com/haniefhuda03-cyber/intercropping-bugfix.git intercropping
+cd intercropping
+git rev-parse HEAD
+~~~
+
+- **Server atau staging** — ikuti [instalasi Docker](docs/DEVOPS.md#instalasi-pertama-di-staging). Web dan worker memakai satu image. MySQL berada di jaringan privat. Siapkan DNS, sertifikat, SMTP serta broker MQTT sebelum menyalakan layanan. Konfigurasi host ada di `.deploy/`. Tidak ada akun atau data demo bawaan.
+- **Pengembangan tanpa Docker** — ikuti bagian berikut dengan `.env` lokal. Gunakan database, pengirim email dan broker yang terpisah dari produksi.
+
 ## Instalasi dari checkout bersih
 
 Gunakan PHP 8.3 atau 8.4 dengan PDO MySQL, PDO SQLite untuk worker MQTT, mbstring, XML, GD, ZIP, intl dan ekstensi yang disyaratkan Composer. Gunakan Composer 2, Node 22.12 atau lebih baru, MySQL 8.4, SMTP dan broker MQTT. Di Windows gunakan `Copy-Item .env.example .env` hanya di folder baru yang belum memiliki .env. Di Linux gunakan `cp -n .env.example .env`. Jangan gunakan file .env, sesi, log atau vendor dari snapshot lama.
 
-1. Buat database dan pengguna MySQL khusus. Isi `DB_*`, `APP_URL`, `MAIL_*`, `MQTT_*` di lingkungan lokal. Untuk pemulihan selama worker berhenti, atur sesi persisten dan antrean broker sesuai [dokumentasi MQTT](DOCUMENTATION.md#mqtt).
-2. Jalankan perintah berikut dari akar checkout. Pembuatan kunci hanya untuk instalasi baru. Pada upgrade gunakan prosedur rotasi kunci terencana jika ada paparan.
+1. Buat database dan pengguna MySQL khusus. Isi `DB_*`, `MAIL_*` dan `MQTT_*` di `.env`. Gunakan `APP_ENV=local` dan `APP_URL=http://127.0.0.1:8000` untuk perintah di bawah. Buka URL yang sama saat login dan verifikasi. Gunakan `SESSION_SECURE_COOKIE=false` hanya pada HTTP lokal. Siapkan SMTP penampung sebelum membuat admin. Untuk pemulihan selama worker berhenti, atur sesi persisten dan antrean broker sesuai [dokumentasi MQTT](DOCUMENTATION.md#mqtt).
+2. Jalankan perintah berikut dari akar checkout. Ganti `operator@example.test` dengan alamat yang dapat menerima email pengujian. Pembuatan kunci hanya untuk instalasi baru. Pada upgrade gunakan prosedur rotasi kunci terencana jika ada paparan.
 
 ~~~sh
 composer install --prefer-dist --no-interaction
@@ -46,14 +67,14 @@ php artisan migrate
 php artisan admin:create pengelola operator@example.test
 ~~~
 
-3. Gunakan email yang bisa diakses saat menjalankan perintah admin. Masukkan kata sandi dua kali melalui prompt tersembunyi. Jalankan di dua terminal terpisah untuk pengembangan.
+3. Saat pembuatan admin, ketik sandi unik dua kali melalui prompt tersembunyi. Setelah berhasil, jalankan satu perintah per terminal dari akar repo.
 
 ~~~sh
 php artisan serve --host=127.0.0.1 --port=8000
 php artisan mqtt:subscribe
 ~~~
 
-4. Masuk dengan nama pengguna dan buka tautan verifikasi di browser yang sama. Ikuti [panduan pengguna](MANUAL_BOOK.md). Gunakan SMTP penampung lokal untuk pengembangan. Akun lama tanpa alamat email harus melengkapi profil.
+4. Buka [web lokal](http://127.0.0.1:8000), masuk dengan nama pengguna `pengelola` dan buka tautan verifikasi di browser yang sama. Ikuti [panduan pengguna](MANUAL_BOOK.md). Gunakan SMTP penampung lokal untuk pengembangan. Akun lama tanpa alamat email harus melengkapi profil.
 
 Dasbor dan status siram mendukung notifikasi langsung dari Laravel dengan pemeriksaan berkala sebagai cadangan. Sesuaikan [kapasitas proses PHP dan cache bersama](DOCUMENTATION.md#pembaruan-dasbor-dan-status-siram) sebelum mengaktifkannya di server.
 
@@ -72,9 +93,9 @@ Dasbor dan status siram mendukung notifikasi langsung dari Laravel dengan pemeri
 
 ## Pemeriksaan
 
-Perintah berikut menggunakan alat dalam repo. Pengujian browser lintas mesin, simulasi firmware dan latihan pemulihan memakai perangkat QA terpisah.
+Perintah berikut menggunakan alat dalam repo. Pengujian browser, simulasi firmware dan latihan pemulihan memerlukan lingkungan uji tersendiri. Skrip demo dan layanan pengujian lama sudah dipensiunkan.
 
-Buat database khusus `intercropping_test` dan berikan akun pengujian akses hanya ke database tersebut. Siapkan .env.testing dengan APP_ENV=testing, kunci baru dan koneksi khusus. Jalankan tanpa cache konfigurasi produksi. PHPUnit mereset skema uji. Nama database harus berakhiran `_test`. Build aset sebelum pengujian.
+Jalankan dari checkout pengembangan dengan dependensi dev. Buat database khusus `intercropping_test` dan berikan akun pengujian akses hanya ke database tersebut. Buat `.env.testing` dari `.env.example`, lalu tetapkan `APP_ENV=testing`, `DB_DATABASE=intercropping_test`, koneksi MySQL uji dan kunci tersendiri. Gunakan `php artisan key:generate --env=testing` hanya setelah memastikan berkas uji tersedia dan belum mempunyai kunci. Jalankan tanpa cache konfigurasi produksi. PHPUnit mereset skema uji. Nama database harus berakhiran `_test`. Build aset sebelum pengujian.
 
 ~~~sh
 php artisan config:clear
@@ -88,6 +109,6 @@ php artisan route:list -v
 
 ## Rilis
 
-Untuk VPS, ikuti [panduan Docker dan operasional](docs/DEVOPS.md). Satu image menjalankan web, worker MQTT dan migrasi sebagai proses terpisah. MySQL hanya tersedia di jaringan privat Compose. Siapkan SMTP dan broker TLS terpisah. Paket ini tidak memerlukan folder demo dari laptop.
+Paket sumber memuat [Dockerfile](Dockerfile), [Compose](compose.yaml), [contoh konfigurasi](docker/compose.env.example) dan [prosedur operasi](docs/DEVOPS.md). Build menghasilkan aset web dan dependensi PHP. Sertifikat, kunci aplikasi, sandi dan konfigurasi setiap perangkat disediakan secara privat.
 
-Gunakan checkout baru dari commit yang diverifikasi. Jangan gunakan riwayat lama sebagai paket distribusi. Document root harus mengarah ke public. Atur APP_ENV=production, APP_DEBUG=false, HTTPS, SESSION_SECURE_COOKIE=true, SMTP asli dan MQTT TLS. Rotasi seluruh rahasia yang pernah terekspos sebelum rilis. Pisahkan proses web dari satu worker MQTT yang diawasi pengelola proses. Cadangkan database dan lakukan uji restore sebelum migrasi. Rollback skema saja menghilangkan metadata baru.
+Sebelum membuka akses publik, tim DevOps perlu membuktikan rotasi kredensial historis, kesiapan jaringan dan TLS, pengiriman email, pemantauan serta [pemulihan lintas host](docs/DEVOPS.md#5-backup-terpisah-alarm-dan-rollback). Penjadwal backup Windows milik demo sudah dihentikan. Jadwal baru merupakan bagian dari penyiapan server.
