@@ -1,8 +1,17 @@
 # Panduan operator dan admin Intercropping
 
-[Beranda proyek](README.md) · [Panduan teknis](DOCUMENTATION.md) · [Panduan DevOps](docs/DEVOPS.md)
+<p align="left"><img src="docs/readme-assets/icon-book.png" width="24" alt="" /> <strong>Langkah penggunaan dasbor, histori, ekspor, izin perangkat, dan troubleshooting.</strong></p>
 
-Gunakan Intercropping untuk melihat kondisi petak, memeriksa laporan relay dan mengunduh histori. **Keputusan penyiraman ada di ESP32.** Web tidak memiliki tombol untuk menyalakan atau mematikan pompa.
+[README](README.md) · [Instalasi](docs/SETUP.md) · [Dokumentasi sistem](DOCUMENTATION.md) · [DevOps](docs/DEVOPS.md)
+
+**Daftar isi**
+
+[Mulai dari akun baru](#mulai-dari-akun-baru) · [Membaca ringkasan](#membaca-ringkasan) · [Menilai kesegaran laporan](#menilai-kesegaran-laporan) · [Histori dan unduhan](#histori-dan-unduhan) · [Mengelola akses sebagai admin](#mengelola-akses-sebagai-admin) · [Jika terjadi masalah](#jika-terjadi-masalah) · [Navigasi dan tampilan](#navigasi-dan-tampilan) · [Bagaimana penyiraman bekerja?](#bagaimana-penyiraman-bekerja)
+
+---
+
+> [!IMPORTANT]
+> Gunakan Intercropping untuk melihat kondisi petak, memeriksa laporan relay dan mengunduh histori. **Keputusan penyiraman ada di ESP32.** Web tidak memiliki tombol untuk menyalakan atau mematikan pompa.
 
 ## Mulai dari akun baru
 
@@ -11,11 +20,27 @@ Gunakan Intercropping untuk melihat kondisi petak, memeriksa laporan relay dan m
 3. Jika muncul **Belum ada akses perangkat**, berikan nama pengguna dan nama petak kepada admin. Rahasiakan kata sandi dan tautan verifikasi.
 4. Setelah admin memberikan akses, muat ulang **Ringkasan**. Cocokkan nama dan kode perangkat dengan petak yang akan dipantau.
 
-Saat kembali, masuk dengan **nama pengguna**. Gunakan **Lupa kata sandi** untuk meminta tautan pemulihan lewat email. Di **Profil**, masukkan kata sandi saat ini untuk mengganti email, pilih **Simpan profil** dan verifikasi alamat yang baru. Untuk mengganti sandi gunakan bagian **Keamanan**. Akun lama tanpa alamat email perlu melengkapinya dahulu. Gunakan **Keluar** setelah selesai, terutama pada komputer bersama.
+**Masuk kembali dan mengelola akun**
+
+- Saat kembali, masuk dengan **nama pengguna**.
+- Gunakan **Lupa kata sandi** untuk meminta tautan pemulihan lewat email.
+- Di **Profil**, masukkan kata sandi saat ini untuk mengganti email, pilih **Simpan profil** dan verifikasi alamat yang baru.
+- Untuk mengganti sandi gunakan bagian **Keamanan**.
+- Akun lama tanpa alamat email perlu melengkapinya dahulu.
+- Gunakan **Keluar** setelah selesai, terutama pada komputer bersama.
 
 ## Membaca ringkasan
 
-Pilih perangkat lalu tekan **Tampilkan**. Untuk dua sampai lima nama pendek, pilihan tampil berdampingan. Di atas 15 perangkat, ketik sebagian nama atau kode dan pilih satu hasil. Pada kondisi lainnya gunakan daftar pilihan. Pastikan nama di halaman sesuai sebelum membaca grafik atau mengunduh hasil.
+<p align="center"><img src="docs/kebun-light.webp" width="100%" alt="Contoh tampilan Ringkasan Intercropping" /></p>
+<p align="center"><sub>Contoh tampilan dengan data simulasi, bukan kondisi kebun aktual.</sub></p>
+
+**Memilih perangkat**
+
+- Pilih perangkat lalu tekan **Tampilkan**.
+- Untuk dua sampai lima nama pendek, pilihan tampil berdampingan.
+- Di atas 15 perangkat, ketik sebagian nama atau kode dan pilih satu hasil.
+- Pada kondisi lainnya gunakan daftar pilihan.
+- Pastikan nama di halaman sesuai sebelum membaca grafik atau mengunduh hasil.
 
 - **Fokus** menampilkan satu parameter dari paling banyak sepuluh bacaan terbaru.
 - **Bandingkan** membuka enam grafik awal. Tambahkan TVOC bila diperlukan. Sisakan setidaknya dua parameter. Jika tersisa dua, tambahkan parameter pengganti sebelum melepas yang lama.
@@ -30,7 +55,11 @@ Pilih perangkat lalu tekan **Tampilkan**. Untuk dua sampai lima nama pendek, pil
 
 ## Menilai kesegaran laporan
 
-**Waktu ukur** berasal dari perangkat. **Waktu terima** menunjukkan kapan worker menerima pesan. Contohnya, sampel yang diukur pukul 07.00 dan baru diterima pukul 07.05 akan muncul di Histori pada 07.05 WIB. Bacaan itu sudah terlambat meski koneksi saat ini baik.
+**Waktu ukur vs waktu terima**
+
+- **Waktu ukur** berasal dari perangkat. **Waktu terima** menunjukkan kapan worker menerima pesan.
+- Contohnya, sampel yang diukur pukul 07.00 dan baru diterima pukul 07.05 akan muncul di Histori pada 07.05 WIB.
+- Bacaan itu sudah terlambat meski koneksi saat ini baik.
 
 | Pesan atau kondisi | Tindakan |
 | --- | --- |
@@ -53,11 +82,18 @@ Pilih perangkat lalu tekan **Tampilkan**. Untuk dua sampai lima nama pendek, pil
 | Excel (XLSX) | Maksimal 2.000 bacaan terbaru. Cocok untuk meninjau rentang pendek. |
 | CSV lengkap | Seluruh hasil. Di atas 10.000 baris, periksa progres dan kegagalan melalui daftar unduhan browser. |
 
-Jika ada 2.350 hasil dan tampilan berisi 30 baris, Excel berisi 2.000 baris data dan CSV berisi 2.350 selama hasil tidak berubah. Simpan berkas di lokasi terbatas. Jika batas unduhan tercapai, tunggu satu menit sebelum mencoba lagi.
+**Contoh jumlah hasil**
+
+- Jika ada 2.350 hasil dan tampilan berisi 30 baris, Excel berisi 2.000 baris data dan CSV berisi 2.350 selama hasil tidak berubah.
+- Simpan berkas di lokasi terbatas.
+- Jika batas unduhan tercapai, tunggu satu menit sebelum mencoba lagi.
 
 ## Mengelola akses sebagai admin
 
-Admin pertama dibuat oleh pengelola instalasi melalui [perintah Artisan](docs/DEVOPS.md#instalasi-pertama-di-staging). Admin yang sudah terverifikasi dapat melihat seluruh perangkat.
+**Persyaratan admin**
+
+- Admin pertama dibuat oleh pengelola instalasi melalui [perintah Artisan](docs/DEVOPS.md#instalasi-pertama-di-staging).
+- Admin yang sudah terverifikasi dapat melihat seluruh perangkat.
 
 1. Buka **Admin → Perangkat baru**. Isi **Kode MQTT** yang persis sama dengan kode di firmware, misalnya `plot-a`, dan **Nama perangkat**, misalnya Petak Timur. Tekan **Tambahkan**. Pendaftaran ini belum menghubungkan sensor ke jaringan.
 2. Di **Akses pengguna**, masukkan nama pengguna lengkap dan pilih **Cari akun**. Pencarian ini khusus akun non-admin. Pastikan pemilik akun telah memverifikasi email.
@@ -75,13 +111,28 @@ Admin pertama dibuat oleh pengelola instalasi melalui [perintah Artisan](docs/DE
 
 ## Navigasi dan tampilan
 
-Tekan Ctrl+K atau ⌘K setelah masuk untuk mencari halaman atau parameter grafik. Tombol Escape menutup dialog. Gunakan menu Aksesibilitas untuk mengubah ukuran teks, kontras, gerakan, kursor dan bilah gulir. Pilihan tema terang, otomatis dan gelap tersedia di bar atas atau dalam menu pada layar kecil.
+<p align="center"><img src="docs/kebun-dark.webp" width="32%" alt="Contoh dasbor responsif dalam mode gelap" /></p>
+<p align="center"><sub>Contoh tampilan seluler dengan data simulasi.</sub></p>
 
-Tombol **Kembali** dan **Maju** meminta ulang data sesuai izin saat itu. Terapkan ulang filter Histori bila diperlukan.
+**Pintasan dan aksesibilitas**
+
+- Tekan Ctrl+K atau ⌘K setelah masuk untuk mencari halaman atau parameter grafik.
+- Tombol Escape menutup dialog.
+- Gunakan menu Aksesibilitas untuk mengubah ukuran teks, kontras, gerakan, kursor dan bilah gulir.
+- Pilihan tema terang, otomatis dan gelap tersedia di bar atas atau dalam menu pada layar kecil.
+
+**Navigasi browser**
+
+- Tombol **Kembali** dan **Maju** meminta ulang data sesuai izin saat itu.
+- Terapkan ulang filter Histori bila diperlukan.
 
 ## Bagaimana penyiraman bekerja?
 
-ESP32 mengambil keputusan lokal kira-kira setiap lima detik. Website menampilkan laporan terakhir. Sensor tanah dan pH membantu pemantauan, tetapi nilainya tidak menentukan kapan penyiraman terjadi.
+**Prinsip kendali**
+
+- ESP32 mengambil keputusan lokal kira-kira setiap lima detik.
+- Website menampilkan laporan terakhir.
+- Sensor tanah dan pH membantu pemantauan, tetapi nilainya tidak menentukan kapan penyiraman terjadi.
 
 | Pembacaan | Perintah firmware |
 | --- | --- |
@@ -90,10 +141,27 @@ ESP32 mengambil keputusan lokal kira-kira setiap lima detik. Website menampilkan
 | Cahaya kurang dari 950 lux | LOW (diasumsikan OFF) |
 | Cahaya tidak valid atau pembacaan gas gagal | LOW dan lewati pengiriman sampel ini |
 
-Jika AHT gagal atau suhu, kelembapan udara maupun pembacaan analog tidak valid, firmware melewatkan pengiriman sampel. Keputusan relay berdasarkan cahaya sudah diproses pada tahap itu.
+**Kegagalan sensor**
 
-Bila satu siklus pembacaan dan pengiriman macet selama 15 detik, perangkat meminta LOW dan berhenti mengirim sampai diperiksa dan dimulai ulang. Ringkasan menandai laporan lama setelah 20 detik. Jangan menyimpulkan pompa mati dari tidak adanya data. Cahaya di luar 0–200.000 lux tidak valid.
+- Jika AHT gagal atau suhu, kelembapan udara maupun pembacaan analog tidak valid, firmware melewatkan pengiriman sampel.
+- Keputusan relay berdasarkan cahaya sudah diproses pada tahap itu.
 
-Misalnya, 1.100 lux memicu HIGH. Ketika turun ke 1.000 lux, keadaan tetap HIGH. Setelah turun ke 900 lux, perintah berubah menjadi LOW. Jika sambungan MQTT putus, ESP32 masih dapat mengubah pin tanpa mengirim laporan.
+**Batas waktu perangkat**
 
-**Batas penggunaan.** Tidak ada batas lama penyiraman di firmware ini. Cahaya tinggi terus-menerus bisa mempertahankan HIGH meski tanah sudah basah. Status pin belum membuktikan aliran air. Verifikasi polaritas, batas waktu, pemutus independen dan kalibrasi dengan teknisi sebelum penggunaan fisik.
+- Bila satu siklus pembacaan dan pengiriman macet selama 15 detik, perangkat meminta LOW dan berhenti mengirim sampai diperiksa dan dimulai ulang.
+- Ringkasan menandai laporan lama setelah 20 detik.
+- Jangan menyimpulkan pompa mati dari tidak adanya data.
+- Cahaya di luar 0–200.000 lux tidak valid.
+
+**Contoh urutan cahaya**
+
+- Misalnya, 1.100 lux memicu HIGH.
+- Ketika turun ke 1.000 lux, keadaan tetap HIGH.
+- Setelah turun ke 900 lux, perintah berubah menjadi LOW.
+- Jika sambungan MQTT putus, ESP32 masih dapat mengubah pin tanpa mengirim laporan.
+
+> [!WARNING]
+> **Batas penggunaan.** Tidak ada batas lama penyiraman di firmware ini.
+> Cahaya tinggi terus-menerus bisa mempertahankan HIGH meski tanah sudah basah.
+> Status pin belum membuktikan aliran air.
+> Verifikasi polaritas, batas waktu, pemutus independen dan kalibrasi dengan teknisi sebelum penggunaan fisik.

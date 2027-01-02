@@ -8,6 +8,18 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/haniefhuda03-cyber/intercropping-bugfix/search?l=php"><img src="docs/readme-assets/badge-language-php.png" height="28" alt="PHP: 51.9%" /></a>
+  <a href="https://github.com/haniefhuda03-cyber/intercropping-bugfix/search?l=css"><img src="docs/readme-assets/badge-language-css.png" height="28" alt="CSS: 19%" /></a>
+  <a href="https://github.com/haniefhuda03-cyber/intercropping-bugfix/search?l=javascript"><img src="docs/readme-assets/badge-language-javascript.png" height="28" alt="JavaScript: 15.6%" /></a>
+  <a href="https://github.com/haniefhuda03-cyber/intercropping-bugfix/search?l=blade"><img src="docs/readme-assets/badge-language-blade.png" height="28" alt="Blade: 9.9%" /></a>
+  <a href="https://github.com/haniefhuda03-cyber/intercropping-bugfix/search?l=c%2B%2B"><img src="docs/readme-assets/badge-language-cpp.png" height="28" alt="C++: 2.1%" /></a>
+  <a href="https://github.com/haniefhuda03-cyber/intercropping-bugfix/search?l=shell"><img src="docs/readme-assets/badge-language-shell.png" height="28" alt="Shell: 0.8%" /></a>
+  <a href="https://github.com/haniefhuda03-cyber/intercropping-bugfix/search?l=dockerfile"><img src="docs/readme-assets/badge-language-dockerfile.png" height="28" alt="Dockerfile: 0.7%" /></a>
+</p>
+
+<p align="center"><sub>Language composition reported by GitHub, January 2027. Percentages are a snapshot.</sub></p>
+
+<p align="center">
   <a href="#getting-started"><img src="docs/readme-assets/link-getting-started.png" width="30%" alt="Get started — Installation guide" /></a>&nbsp;
   <a href="#documentation"><img src="docs/readme-assets/link-documentation.png" width="30%" alt="Documentation — Technical guides" /></a>&nbsp;
   <a href="#research-background"><img src="docs/readme-assets/link-research-background.png" width="30%" alt="Research — Background and references" /></a>
@@ -31,10 +43,13 @@
 
 ## <img src="docs/readme-assets/icon-image.png" width="24" height="24" alt="" valign="middle" />&nbsp; Screenshots
 
-<table>
-<tr><th width="82%">Desktop · Light mode</th><th width="18%">Mobile · Dark mode</th></tr>
-<tr><td width="82%" valign="top"><img src="docs/kebun-light.webp" alt="Desktop dashboard with simulated environmental readings, relay status, and trend chart" /></td><td width="18%" valign="top"><img src="docs/kebun-dark.webp" alt="Responsive mobile dashboard in dark mode" /></td></tr>
-</table>
+### Desktop / Light mode
+
+<p align="center"><img src="docs/kebun-light.webp" width="100%" alt="Desktop dashboard with simulated environmental readings, relay status, and trend chart" /></p>
+
+### Mobile / Dark mode
+
+<p align="center"><img src="docs/kebun-dark.webp" width="35%" alt="Responsive mobile dashboard in dark mode" /></p>
 
 <p align="center"><sub>Screenshots show simulated data.</sub></p>
 
@@ -42,7 +57,16 @@
 
 ## <img src="docs/readme-assets/icon-list.png" width="24" height="24" alt="" valign="middle" />&nbsp; Features
 
-<p align="center"><img src="docs/readme-assets/features.png" width="100%" alt="Environmental monitoring, plot insights, irrigation telemetry, data export, and access control" /></p>
+<p align="center">
+  <img src="docs/readme-assets/feature-monitoring.png" width="28%" alt="Environmental monitoring: 7 environmental parameters" />
+  <img src="docs/readme-assets/feature-plots.png" width="28%" alt="Plot insights: Device-level trends" />
+  <img src="docs/readme-assets/feature-irrigation.png" width="28%" alt="Irrigation telemetry: Last reported relay state" />
+</p>
+
+<p align="center">
+  <img src="docs/readme-assets/feature-export.png" width="28%" alt="Data export: CSV and Excel" />
+  <img src="docs/readme-assets/feature-access.png" width="28%" alt="Access control: Verified accounts and device permissions" />
+</p>
 
 - **Environmental monitoring:** temperature, humidity, soil moisture, pH, light intensity, eCO₂, and TVOC.
 - **Plot-level insights:** device selection, sensor trends, and historical filters.
@@ -106,9 +130,26 @@ flowchart LR
 
 ## <img src="docs/readme-assets/icon-code.png" width="24" height="24" alt="" valign="middle" />&nbsp; Built with
 
-<p align="center"><img src="docs/readme-assets/stack.png" width="100%" alt="Stack: ESP32, Arduino, MQTT TLS, Laravel 13, PHP, MySQL 8.4, and Docker Compose" /></p>
+**Embedded & connectivity**
 
-The application uses Laravel 13 and PHP 8.3+, Blade, JavaScript, Chart.js, MySQL 8.4, MQTT over TLS, ESP32 Arduino firmware, and Docker Compose.
+<img src="docs/readme-assets/badge-stack-esp32.png" height="28" alt="ESP32: Arduino" />
+<img src="docs/readme-assets/badge-stack-mqtt.png" height="28" alt="MQTT: TLS" />
+
+**Backend & database**
+
+<img src="docs/readme-assets/badge-stack-laravel.png" height="28" alt="Laravel: 13" />
+<img src="docs/readme-assets/badge-stack-php.png" height="28" alt="PHP: 8.3+" />
+<img src="docs/readme-assets/badge-stack-mysql.png" height="28" alt="MySQL: 8.4" />
+
+**Frontend**
+
+<img src="docs/readme-assets/badge-stack-blade.png" height="28" alt="Blade: Templates" />
+<img src="docs/readme-assets/badge-stack-javascript.png" height="28" alt="JavaScript: ES" />
+<img src="docs/readme-assets/badge-stack-chart-js.png" height="28" alt="Chart.js: Charts" />
+
+**Deployment**
+
+<img src="docs/readme-assets/badge-stack-docker.png" height="28" alt="Docker: Compose" />
 
 <br>
 
@@ -158,7 +199,5 @@ These references provide research context, not performance measurements for this
 
 > [!IMPORTANT]
 > This implementation is associated with the STAS-RG research project at Telkom University. This repository does not establish an open-source license for the research project or grant rights to third-party materials. Before redistributing, adapting, or using project materials for other purposes, verify the applicable rights and obtain any required permissions.
-
-<p align="center"><sub>README visual design inspired by <a href="https://github.com/Bonevane/Bridge/blob/main/README.md">Bridge</a>. All Intercropping graphics and screenshots are project-specific.</sub></p>
 
 <p align="center"><sub>Documentation updated January 2027.</sub></p>
