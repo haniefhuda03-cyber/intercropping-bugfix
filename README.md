@@ -19,6 +19,23 @@
 
 <p align="center"><sub>Language composition reported by GitHub, January 2027. Percentages are a snapshot.</sub></p>
 
+<p align="center"><img src="docs/readme-assets/icon-code.png" width="18" alt="" /> <strong>Built with</strong></p>
+
+<p align="center">
+  <img src="docs/readme-assets/badge-stack-esp32.png" height="28" alt="ESP32: Arduino" />
+  <img src="docs/readme-assets/badge-stack-mqtt.png" height="28" alt="MQTT: TLS" />
+  <img src="docs/readme-assets/badge-stack-laravel.png" height="28" alt="Laravel: 13" />
+  <img src="docs/readme-assets/badge-stack-php.png" height="28" alt="PHP: 8.3+" />
+  <img src="docs/readme-assets/badge-stack-mysql.png" height="28" alt="MySQL: 8.4" />
+</p>
+
+<p align="center">
+  <img src="docs/readme-assets/badge-stack-blade.png" height="28" alt="Blade: Templates" />
+  <img src="docs/readme-assets/badge-stack-javascript.png" height="28" alt="JavaScript: ES" />
+  <img src="docs/readme-assets/badge-stack-chart-js.png" height="28" alt="Chart.js: Charts" />
+  <img src="docs/readme-assets/badge-stack-docker.png" height="28" alt="Docker: Compose" />
+</p>
+
 <p align="center">
   <a href="#getting-started"><img src="docs/readme-assets/link-getting-started.png" width="30%" alt="Get started — Installation guide" /></a>&nbsp;
   <a href="#documentation"><img src="docs/readme-assets/link-documentation.png" width="30%" alt="Documentation — Technical guides" /></a>&nbsp;
@@ -43,13 +60,10 @@
 
 ## <img src="docs/readme-assets/icon-image.png" width="24" height="24" alt="" valign="middle" />&nbsp; Screenshots
 
-### Desktop / Light mode
-
-<p align="center"><img src="docs/kebun-light.webp" width="100%" alt="Desktop dashboard with simulated environmental readings, relay status, and trend chart" /></p>
-
-### Mobile / Dark mode
-
-<p align="center"><img src="docs/kebun-dark.webp" width="35%" alt="Responsive mobile dashboard in dark mode" /></p>
+<table>
+<tr><th width="82%">Desktop · Light mode</th><th width="18%">Mobile · Dark mode</th></tr>
+<tr><td width="82%" valign="top"><img src="docs/kebun-light.webp" alt="Desktop dashboard with simulated environmental readings, relay status, and trend chart" /></td><td width="18%" valign="top"><img src="docs/kebun-dark.webp" alt="Responsive mobile dashboard in dark mode" /></td></tr>
+</table>
 
 <p align="center"><sub>Screenshots show simulated data.</sub></p>
 
@@ -58,14 +72,11 @@
 ## <img src="docs/readme-assets/icon-list.png" width="24" height="24" alt="" valign="middle" />&nbsp; Features
 
 <p align="center">
-  <img src="docs/readme-assets/feature-monitoring.png" width="28%" alt="Environmental monitoring: 7 environmental parameters" />
-  <img src="docs/readme-assets/feature-plots.png" width="28%" alt="Plot insights: Device-level trends" />
-  <img src="docs/readme-assets/feature-irrigation.png" width="28%" alt="Irrigation telemetry: Last reported relay state" />
-</p>
-
-<p align="center">
-  <img src="docs/readme-assets/feature-export.png" width="28%" alt="Data export: CSV and Excel" />
-  <img src="docs/readme-assets/feature-access.png" width="28%" alt="Access control: Verified accounts and device permissions" />
+  <img src="docs/readme-assets/feature-monitoring.png" width="18.5%" alt="Environmental monitoring: 7 environmental parameters" />
+  <img src="docs/readme-assets/feature-plots.png" width="18.5%" alt="Plot insights: Device-level trends" />
+  <img src="docs/readme-assets/feature-irrigation.png" width="18.5%" alt="Irrigation telemetry: Last reported relay state" />
+  <img src="docs/readme-assets/feature-export.png" width="18.5%" alt="Data export: CSV and Excel" />
+  <img src="docs/readme-assets/feature-access.png" width="18.5%" alt="Access control: Verified accounts and device permissions" />
 </p>
 
 - **Environmental monitoring:** temperature, humidity, soil moisture, pH, light intensity, eCO₂, and TVOC.
@@ -125,31 +136,6 @@ flowchart LR
 ~~~
 
 </details>
-
-<br>
-
-## <img src="docs/readme-assets/icon-code.png" width="24" height="24" alt="" valign="middle" />&nbsp; Built with
-
-**Embedded & connectivity**
-
-<img src="docs/readme-assets/badge-stack-esp32.png" height="28" alt="ESP32: Arduino" />
-<img src="docs/readme-assets/badge-stack-mqtt.png" height="28" alt="MQTT: TLS" />
-
-**Backend & database**
-
-<img src="docs/readme-assets/badge-stack-laravel.png" height="28" alt="Laravel: 13" />
-<img src="docs/readme-assets/badge-stack-php.png" height="28" alt="PHP: 8.3+" />
-<img src="docs/readme-assets/badge-stack-mysql.png" height="28" alt="MySQL: 8.4" />
-
-**Frontend**
-
-<img src="docs/readme-assets/badge-stack-blade.png" height="28" alt="Blade: Templates" />
-<img src="docs/readme-assets/badge-stack-javascript.png" height="28" alt="JavaScript: ES" />
-<img src="docs/readme-assets/badge-stack-chart-js.png" height="28" alt="Chart.js: Charts" />
-
-**Deployment**
-
-<img src="docs/readme-assets/badge-stack-docker.png" height="28" alt="Docker: Compose" />
 
 <br>
 

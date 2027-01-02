@@ -165,7 +165,7 @@ Endpoint status MQTT, latest dan relay-status menggunakan aturan yang sama untuk
 - Filter date berbentuk YYYY-MM-DD.
 - Tambahkan pasangan start_time dan end_time berbentuk HH:mm pada hari yang sama.
 - Menit akhir termasuk.
-- Contoh `/api/sensors?device_id=2&date=2026-01-02&start_time=00:00&end_time=00:30&per_page=10`.
+- Contoh `/api/sensors?device_id=2&date=2027-01-02&start_time=00:00&end_time=00:30&per_page=10`.
 - Penyimpanan UTC, tampilan WIB.
 - Filter dan pengurutan menggunakan waktu terima, kemudian ID.
 - XLSX dan CSV menerapkan filter yang sama untuk seluruh hasil hingga batas format.
@@ -272,7 +272,7 @@ Endpoint status MQTT, latest dan relay-status menggunakan aturan yang sama untuk
   "schema_version": 2,
   "device_id": "plot-a",
   "message_id": "boot42-1",
-  "measured_at": "2026-12-29T08:00:00Z",
+  "measured_at": "2027-01-01T08:00:00Z",
   "temperature": 25.5,
   "humidity": 74,
   "soil_moisture": 62,
